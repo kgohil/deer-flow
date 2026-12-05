@@ -1,0 +1,70 @@
+name: Fly Preview
+
+# One Fly.io app per pull request: built from the PR's code, deployed on every
+# push, destroyed when the PR closes. See deploy/fly/README.md.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: read
+
+# One deploy at a time per PR; a close waits for a running deploy and then
+# removes the app.
+concurrency:
+  group: fly-preview-${{ github.event.number }}
+  cancel-in-progress: false
+
+env:
+  FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+  FLY_APP: vexton-deerflow-pr-${{ github.event.number }}
+
+jobs:
+  deploy:
+    # A pull request from another repository gets no Fly token and no model key.
+    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment:
+      name: preview-pr-${{ github.event.number }}
+      url: https://vexton-deerflow-pr-${{ github.event.number }}.fly.dev
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 #v6.0.3
+      - name: Set up flyctl
+        uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be #1.5
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435 #v3.11.1
+      - name: Create the app on the first push
+        run: flyctl status --app "$FLY_APP" >/dev/null 2>&1 || flyctl apps create "$FLY_APP" --org "$FLY_ORG"
+        env:
+          FLY_ORG: ${{ vars.FLY_ORG || 'personal' }}
+      - name: Set runtime secrets
+        # Staged: they take effect with the deploy below. The image never holds them.
+        run: flyctl secrets set --stage --app "$FLY_APP" PREVIEW_PASSWORD="$PREVIEW_PASSWORD" GEMINI_API_KEY="$GEMINI_API_KEY"
+        env:
+          PREVIEW_PASSWORD: ${{ secrets.PREVIEW_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.PREVIEW_GEMINI_API_KEY }}
+      - name: Build and push the preview image
+        run: |
+          flyctl auth docker
+          docker buildx bake -f deploy/fly/docker-bake.hcl preview --push
+        env:
+          IMAGE: registry.fly.io/${{ env.FLY_APP }}:${{ github.event.pull_request.head.sha }}
+          RELEASE: pr-${{ github.event.number }}-${{ github.event.pull_request.head.sha }}
+      - name: Deploy
+        run: flyctl deploy --app "$FLY_APP" --config deploy/fly/fly.toml --image "$IMAGE" --primary-region "$FLY_REGION" --ha=false
+        env:
+          IMAGE: registry.fly.io/${{ env.FLY_APP }}:${{ github.event.pull_request.head.sha }}
+          FLY_REGION: ${{ vars.FLY_REGION || 'iad' }}
+
+  destroy:
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up flyctl
+        uses: superfly/flyctl-actions/setup-flyctl@fc53c09e1bc3be6f54706524e3b82c4f462f77be #1.5
+      - name: Destroy the app and its volume
+        run: |
+          if flyctl status --app "$FLY_APP" >/dev/null 2>&1; then
+            flyctl apps destroy "$FLY_APP" --yes
+          fi

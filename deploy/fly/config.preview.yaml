@@ -1,0 +1,22 @@
+# DeerFlow configuration for a per-PR Fly.io preview (deploy/fly/README.md).
+# Everything not listed keeps the built-in default: local sandbox, SQLite under
+# DEER_FLOW_HOME, in-memory stream bridge. Keep config_version equal to
+# config.example.yaml (backend/tests/test_fly_preview.py).
+config_version: 69
+
+models:
+  - name: gemini-3.5-flash
+    display_name: Gemini 3.5 Flash
+    use: langchain_google_genai:ChatGoogleGenerativeAI
+    model: gemini-3.5-flash
+    gemini_api_key: $GEMINI_API_KEY
+    timeout: 600.0
+    max_retries: 2
+    supports_vision: true
+
+sandbox:
+  use: deerflow.sandbox.local:LocalSandboxProvider
+
+database:
+  backend: sqlite
+  sqlite_dir: .deer-flow/data
