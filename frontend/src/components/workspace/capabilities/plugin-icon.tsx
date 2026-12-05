@@ -72,7 +72,6 @@ export function PluginIcon({
   return (
     <span className={className}>
       <CapabilityIcon
-        name={name}
         icon={nativeIcons[capabilityId as keyof typeof nativeIcons]}
       />
     </span>

@@ -205,6 +205,7 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-brand: var(--brand);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -274,8 +275,9 @@
   --card-foreground: #292b35;
   --popover: #ffffff;
   --popover-foreground: #292b35;
-  --primary: #1d4ed8;
+  --primary: #292b35;
   --primary-foreground: #ffffff;
+  --brand: #1d4ed8;
   --secondary: #eaeaf3;
   --secondary-foreground: var(--foreground);
   --muted: #eeeef6;
@@ -335,8 +337,9 @@ html.dark .shiki span {
   --card-foreground: #f8fafc;
   --popover: #0f172a;
   --popover-foreground: #f8fafc;
-  --primary: #60a5fa;
+  --primary: #f8fafc;
   --primary-foreground: #020617;
+  --brand: #60a5fa;
   --secondary: #1e293b;
   --secondary-foreground: var(--foreground);
   --muted: #1a2436;

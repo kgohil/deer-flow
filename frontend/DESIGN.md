@@ -25,8 +25,13 @@ mapped by role, not by name.
 
 - **Neutrals are cool slate.** Light surfaces are a faint blue-white page
   (`#fafafe`) with white cards; dark surfaces are slate 950/900.
-- **The brand hue is blue.** `--primary` is blue 700 in light mode and blue 400
-  in dark mode; `--ring` is blue 500 in both.
+- **The brand hue is blue, and it is an accent.** `--brand` is blue 700 in
+  light mode and blue 400 in dark mode; `--ring` is blue 500 in both. Use
+  `bg-brand/10`, `text-brand` for brand tints and accents.
+- **`--primary` is the ink solid, not the blue.** Vexton's default button is
+  its dark `secondary` solid, and DeerFlow's default button and strong accents
+  read `--primary`, so `--primary` takes that value: near-black in light mode,
+  near-white in dark mode.
 - `--destructive` is red. Charts use `--chart-1..5` (blue, emerald, violet,
   amber, cyan), the same in both modes.
 - **`--secondary` is a soft fill, not Vexton's dark solid.** In light mode it
@@ -48,20 +53,21 @@ mapped by role, not by name.
 - `tests/unit/styles/design-tokens.test.ts` pins the brand values and checks
   WCAG AA (4.5:1) for the main text/surface pairs in both modes.
 
-| Token                  | Light                 | Dark                  | Use                                                            |
-| ---------------------- | --------------------- | --------------------- | -------------------------------------------------------------- |
-| `--background`         | `#fafafe`             | `#020617`             | Page                                                           |
-| `--foreground`         | `#292b35`             | `#f8fafc`             | Body text                                                      |
-| `--card` / `--popover` | `#ffffff`             | `#0f172a`             | Raised surfaces, menus, popovers                               |
-| `--primary`            | `#1d4ed8`             | `#60a5fa`             | Brand accent: links, primary buttons; not for strong body text |
-| `--primary-foreground` | `#ffffff`             | `#020617`             | Text on primary                                                |
-| `--secondary`          | `#eaeaf3`             | `#1e293b`             | Secondary buttons, input fills                                 |
-| `--muted`              | `#eeeef6`             | `#1a2436`             | Muted fills, code chips                                        |
-| `--muted-foreground`   | `#475569`             | `#94a3b8`             | Secondary text, captions                                       |
-| `--accent`             | `#ddddea`             | `#1e293b`             | Hover and active rows                                          |
-| `--border` / `--input` | `#e3ebf6` / `#8491a3` | `#2b303d` / `#64748b` | Hairlines, field borders                                       |
-| `--ring`               | `#3b82f6`             | `#3b82f6`             | Focus outlines                                                 |
-| `--destructive`        | `#b91c1c`             | `#f87171`             | Errors, delete                                                 |
+| Token                  | Light                 | Dark                  | Use                                         |
+| ---------------------- | --------------------- | --------------------- | ------------------------------------------- |
+| `--background`         | `#fafafe`             | `#020617`             | Page                                        |
+| `--foreground`         | `#292b35`             | `#f8fafc`             | Body text                                   |
+| `--card` / `--popover` | `#ffffff`             | `#0f172a`             | Raised surfaces, menus, popovers            |
+| `--primary`            | `#292b35`             | `#f8fafc`             | Default buttons, strong accents (ink solid) |
+| `--brand`              | `#1d4ed8`             | `#60a5fa`             | Blue brand tints and accents                |
+| `--primary-foreground` | `#ffffff`             | `#020617`             | Text on primary                             |
+| `--secondary`          | `#eaeaf3`             | `#1e293b`             | Secondary buttons, input fills              |
+| `--muted`              | `#eeeef6`             | `#1a2436`             | Muted fills, code chips                     |
+| `--muted-foreground`   | `#475569`             | `#94a3b8`             | Secondary text, captions                    |
+| `--accent`             | `#ddddea`             | `#1e293b`             | Hover and active rows                       |
+| `--border` / `--input` | `#e3ebf6` / `#8491a3` | `#2b303d` / `#64748b` | Hairlines, field borders                    |
+| `--ring`               | `#3b82f6`             | `#3b82f6`             | Focus outlines                              |
+| `--destructive`        | `#b91c1c`             | `#f87171`             | Errors, delete                              |
 
 Rules:
 
@@ -70,8 +76,8 @@ Rules:
   that exist today are listed under **Known exceptions**.
 - Tints are `color-mix(in oklch, var(--token) N%, transparent)` or Tailwind
   opacity modifiers (`bg-secondary/60`), so they follow the theme.
-- The user's chat message bubble is a brand tint: `bg-primary/10` in light mode
-  and `bg-primary/20` in dark mode, set in `message-list-item.tsx`.
+- The user's chat message bubble is a brand tint: `bg-brand/10` in light mode
+  and `bg-brand/20` in dark mode, set in `message-list-item.tsx`.
 - Theme switching is `next-themes` with `attribute="class"` and system default.
   Every new color must work in both modes; check both before shipping.
 

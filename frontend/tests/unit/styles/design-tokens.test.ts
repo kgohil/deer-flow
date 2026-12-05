@@ -51,8 +51,12 @@ describe("Vexton design tokens in globals.css", () => {
   });
 
   test("brand values match Vexton", () => {
-    expect(light["--primary"]).toBe("#1d4ed8");
-    expect(dark["--primary"]).toBe("#60a5fa");
+    // Vexton's default button is its ink solid, so that fills --primary.
+    expect(light["--primary"]).toBe("#292b35");
+    expect(dark["--primary"]).toBe("#f8fafc");
+    // The Vexton blue lives in --brand for tints and accents.
+    expect(light["--brand"]).toBe("#1d4ed8");
+    expect(dark["--brand"]).toBe("#60a5fa");
     expect(light["--background"]).toBe("#fafafe");
     expect(dark["--background"]).toBe("#020617");
     expect(light["--radius"]).toBe("0.75rem");

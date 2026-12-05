@@ -278,13 +278,7 @@ function SkillList({ skills, query }: { skills: Skill[]; query: string }) {
                 name={presentation.title}
                 description={presentation.description}
                 label={sourceLabel(skill)}
-                icon={
-                  <CapabilityIcon
-                    name={skill.name}
-                    skill
-                    icon={presentation.icon}
-                  />
-                }
+                icon={<CapabilityIcon skill icon={presentation.icon} />}
                 status={
                   <>
                     <span
@@ -339,7 +333,6 @@ function SkillList({ skills, query }: { skills: Skill[]; query: string }) {
             <>
               <DialogHeader>
                 <CapabilityIcon
-                  name={selectedSkill.name}
                   skill
                   icon={presentSkill(selectedSkill, locale).icon}
                 />

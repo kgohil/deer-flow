@@ -235,7 +235,7 @@ export function MessageListItem({
       <MessageContent
         className={
           isHuman
-            ? "group-[.is-user]:bg-primary/10 dark:group-[.is-user]:bg-primary/20 w-fit"
+            ? "group-[.is-user]:bg-brand/10 dark:group-[.is-user]:bg-brand/20 w-fit"
             : "w-full"
         }
         message={message}
