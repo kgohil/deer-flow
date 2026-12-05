@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { describe, expect, test } from "@rstest/core";
@@ -87,4 +87,19 @@ describe("Vexton design tokens in globals.css", () => {
       });
     }
   }
+
+  test("--font-sans leads with Figtree and keeps the system stack", () => {
+    const theme = /@theme\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
+    const fontSans = parseTokens(theme)["--font-sans"] ?? "";
+    expect(fontSans.startsWith("var(--font-figtree),")).toBe(true);
+    expect(fontSans).toContain("ui-sans-serif, system-ui, sans-serif");
+  });
+
+  test("the Figtree font file ships with the app", () => {
+    expect(
+      existsSync(
+        resolve(__dirname, "../../../src/app/fonts/figtree-variable.ttf"),
+      ),
+    ).toBe(true);
+  });
 });

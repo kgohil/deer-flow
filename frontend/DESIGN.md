@@ -70,8 +70,10 @@ Rules:
 
 ## Typography
 
-- **Sans** (`--font-sans`): the platform UI stack (`ui-sans-serif, system-ui`).
-  Used for all UI and body text.
+- **Sans** (`--font-sans`): Figtree, the Vexton interface font, loaded with
+  `next/font/local` in the root layout as `--font-figtree`. The platform UI
+  stack (`ui-sans-serif, system-ui`) follows as the fallback. Used for all UI
+  and body text.
 - **Serif** (Tailwind `font-serif`): reserved for the **DeerFlow wordmark** and
   a few brand moments (header, footer quote, auth pages, workspace header).
   Don't use it for UI labels or body text.
