@@ -1,4 +1,4 @@
-"""Helm chart rendering and secret/mount/prereq contract tests (`deploy/helm/deer-flow`)."""
+"""Helm chart rendering and secret/mount/prereq contract tests (`deploy/helm/deer-flow`), and the published images the chart pulls."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import subprocess
+import tomllib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from threading import Thread
@@ -268,11 +269,53 @@ def _postgres_secrets(documents: list[dict]) -> list[str]:
     return sorted(document["metadata"]["name"] for document in documents if document.get("kind") == "Secret" and document["metadata"]["name"].endswith("-postgres"))
 
 
+def test_explicit_postgres_password_survives_offline_rerender() -> None:
+    password = "sample@%40"
+    setting = f"postgresql.auth.password={password}"
+    first = _by_kind(_render_chart(setting), "Secret", "-postgres")["stringData"]
+    second = _by_kind(_render_chart(setting), "Secret", "-postgres")["stringData"]
+
+    assert first == second
+    assert first["postgres-password"] == password
+    assert unquote(urlsplit(first["database-url"]).password or "") == password
+
+
+def test_upgrade_preserves_installed_postgres_password_over_configured_value(helm_claim_api) -> None:
+    objects, connection_args = helm_claim_api
+    installed_password = "installed@%40"
+    metadata = _by_kind(_render_chart(), "Secret", "-postgres")["metadata"]
+    objects[f"/api/v1/namespaces/{metadata['namespace']}/secrets/{metadata['name']}"] = {
+        "apiVersion": "v1",
+        "kind": "Secret",
+        "metadata": metadata,
+        "data": {"postgres-password": base64.b64encode(installed_password.encode()).decode()},
+    }
+
+    documents = _render_chart("postgresql.auth.password=stale-config", helm_args=(*connection_args, "--is-upgrade"))
+    data = _by_kind(documents, "Secret", "-postgres")["stringData"]
+    assert data["postgres-password"] == installed_password
+    assert unquote(urlsplit(data["database-url"]).password or "") == installed_password
+
+
+def test_chart_managed_postgres_rejects_boolean_password() -> None:
+    with pytest.raises(subprocess.CalledProcessError) as error:
+        _render_chart("postgresql.auth.password=false")
+    assert "postgresql.auth.password must be a string" in error.value.stderr
+
+
+def test_external_postgres_url_ignores_bundled_password() -> None:
+    dsn = "postgresql://operator:example@external-db:5432/app"
+    documents = _render_chart("postgresql.enabled=false", f"postgresql.external.databaseUrl={dsn}", "postgresql.auth.password=false")
+    secret = _by_kind(documents, "Secret", "-postgres")
+    assert secret["stringData"] == {"database-url": dsn}
+
+
 @pytest.mark.parametrize(
     ("settings", "expected"),
     [
         ((), None),
         (("postgresql.existingSecret=custom-pg",), "custom-pg"),
+        (("postgresql.existingSecret=custom-pg", "postgresql.auth.password=false"), "custom-pg"),
         (("postgresql.external.existingSecret=ext-pg",), "ext-pg"),
         (("postgresql.existingSecret=custom-pg", "postgresql.external.existingSecret=ext-pg"), "ext-pg"),
         # Falsy non-string values are how people spell "not set" in values.yaml.
@@ -286,6 +329,7 @@ def _postgres_secrets(documents: list[dict]) -> list[str]:
     ids=[
         "chart-managed",
         "existing-secret",
+        "existing-secret-ignores-bundled-password",
         "external-secret",
         "external-wins",
         "existing-secret-false",
@@ -472,6 +516,30 @@ def test_every_workload_uses_configured_pull_secrets() -> None:
 def test_no_workload_sets_pull_secrets_by_default() -> None:
     workloads = _workloads(_render_chart(*ALL_WORKLOADS))
     assert [name for name, pod in workloads.items() if "imagePullSecrets" in pod] == []
+
+
+def _skills_volume(*settings: str) -> dict:
+    gateway = _by_kind(_render_chart(*settings), "Deployment", "-gateway")
+    return next(volume for volume in gateway["spec"]["template"]["spec"]["volumes"] if volume["name"] == "skills")
+
+
+def test_skills_config_map_mounts_flat_without_items() -> None:
+    assert _skills_volume("skills.configMap=platform-skills") == {"name": "skills", "configMap": {"name": "platform-skills"}}
+
+
+def test_skills_config_map_items_lay_out_skill_directories() -> None:
+    """ConfigMap keys cannot contain "/", so only items can place files under public/<name>/."""
+    volume = _skills_volume(
+        "skills.configMap=platform-skills",
+        "skills.configMapItems[0].key=tools.SKILL.md",
+        "skills.configMapItems[0].path=public/tools/SKILL.md",
+        "skills.configMapItems[1].key=tools.helper.py",
+        "skills.configMapItems[1].path=public/tools/helper.py",
+    )
+    assert volume["configMap"] == {
+        "name": "platform-skills",
+        "items": [{"key": "tools.SKILL.md", "path": "public/tools/SKILL.md"}, {"key": "tools.helper.py", "path": "public/tools/helper.py"}],
+    }
 
 
 # --- test_helm_init_containers ---
@@ -956,3 +1024,132 @@ def test_external_redis_does_not_deploy_a_bundled_instance(setting: str) -> None
     else:
         secret = next(document for document in documents if document.get("kind") == "Secret" and document["metadata"]["name"] == ref["name"])
         assert secret["stringData"] == {"redis-url": setting.split("=", 1)[1]}
+
+
+# --- test_helm_nginx_service_port ---
+
+
+def _render_notes(tmp_path: Path, *settings: str, release: str = "deer-flow") -> str:
+    """Render ``NOTES.txt`` through Helm's engine without a cluster.
+
+    ``helm template`` never emits notes, and ``helm install --dry-run=client``
+    still asks the cluster for capabilities. Copy the chart, expose the notes
+    as a regular chart file, and render them through ``tpl`` inside a
+    throwaway ConfigMap so the real values, named templates, and trim markers
+    all apply.
+    """
+    helm = shutil.which("helm")
+    if helm is None:
+        pytest.skip("helm is unavailable")
+    chart = tmp_path / "chart"
+    shutil.copytree(CHART, chart)
+    (chart / "notes-source.txt").write_text(NOTES.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+    (chart / "templates" / "zz-rendered-notes.yaml").write_text(
+        'apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: rendered-notes\ndata:\n  notes: |\n{{ tpl (.Files.Get "notes-source.txt") . | indent 4 }}',
+        encoding="utf-8",
+        newline="\n",
+    )
+    command = [helm, "template", release, str(chart), "--namespace", "deer-flow"]
+    for setting in settings:
+        command.extend(["--set", setting])
+    rendered = subprocess.run(command, check=True, capture_output=True, text=True, encoding="utf-8").stdout
+    documents = [document for document in yaml.safe_load_all(rendered) if isinstance(document, dict)]
+    notes = next(document for document in documents if document.get("kind") == "ConfigMap" and document["metadata"]["name"] == "rendered-notes")
+    return notes["data"]["notes"]
+
+
+@pytest.mark.parametrize("port", [2026, 8080], ids=["default-port", "custom-port"])
+def test_ingress_targets_the_nginx_service_named_port(port: int) -> None:
+    documents = _render_chart("ingress.enabled=true", f"nginx.service.port={port}")
+    service = _by_kind(documents, "Service", "nginx")
+    assert service["spec"]["ports"][0]["name"] == "http"
+    assert service["spec"]["ports"][0]["port"] == port
+
+    ingress = next(document for document in documents if document.get("kind") == "Ingress")
+    backend = ingress["spec"]["rules"][0]["http"]["paths"][0]["backend"]["service"]
+    assert backend == {"name": "nginx", "port": {"name": "http"}}, "the Ingress must follow the Service's named port, not a hard-coded number"
+
+
+@pytest.mark.parametrize("port", [2026, 8080], ids=["default-port", "custom-port"])
+def test_rendered_notes_use_the_configured_nginx_port(tmp_path: Path, port: int) -> None:
+    notes = _render_notes(tmp_path, "ingress.enabled=true", f"nginx.service.port={port}")
+    assert f"kubectl -n deer-flow port-forward svc/nginx {port}:{port}" in notes
+    assert f"# then open http://localhost:{port}" in notes
+    assert "DeerFlow has been deployed.\n\n  namespace: deer-flow\n" in notes, "the deployment banner and namespace must stay on separate lines"
+    if port != 2026:
+        assert "2026:2026" not in notes
+
+
+# --- Published backend images (container.yaml / nightly.yaml) ---
+
+# The published backend images and the extras baked into them (#8311).
+# container.yaml builds the release image and nightly.yaml the nightly image
+# the nightly chart selects by default; both pass ``UV_EXTRAS`` to
+# backend/Dockerfile, whose locked ``uv sync --extra`` fails at image build
+# time on an extra backend/pyproject.toml does not define. No PR workflow
+# builds that image, so these checks are the PR-time guard.
+WORKFLOWS = REPO_ROOT / ".github" / "workflows"
+BACKEND_PYPROJECT = REPO_ROOT / "backend" / "pyproject.toml"
+BACKEND_DOCKERFILE = "backend/Dockerfile"
+# Shared Postgres persistence for multi-replica deployments, and the
+# OpenSandbox provider SDK so the chart can select OpenSandboxProvider.
+PUBLISHED_BACKEND_EXTRAS = {"postgres", "opensandbox"}
+
+
+def _split_uv_extras(value: str) -> set[str]:
+    # backend/Dockerfile accepts commas or whitespace between extras.
+    return {extra for extra in re.split(r"[,\s]+", value) if extra}
+
+
+def _uv_extras(build_args: str | None, where: str) -> set[str]:
+    matches = re.findall(r"^\s*UV_EXTRAS=(.*?)\s*$", build_args or "", re.MULTILINE)
+    assert len(matches) == 1, f"{where}: expected one UV_EXTRAS build arg, found {matches!r}"
+    return _split_uv_extras(matches[0])
+
+
+def _workflow_jobs(name: str) -> dict:
+    jobs = (yaml.safe_load((WORKFLOWS / name).read_text(encoding="utf-8")) or {}).get("jobs")
+    assert isinstance(jobs, dict), f"{name} defines no jobs"
+    return jobs
+
+
+def _release_backend_extras() -> set[str]:
+    steps = _workflow_jobs("container.yaml")["backend-container"]["steps"]
+    builds = [step for step in steps if (step.get("with") or {}).get("file") == BACKEND_DOCKERFILE]
+    assert len(builds) == 1, f"container.yaml: expected one {BACKEND_DOCKERFILE} build step, found {len(builds)}"
+    return _uv_extras(builds[0]["with"].get("build-args", ""), "container.yaml backend-container")
+
+
+def _nightly_backend_extras() -> set[str]:
+    job = _workflow_jobs("nightly.yaml")["build-images"]
+    builds = [entry for entry in job["strategy"]["matrix"]["include"] if entry.get("file") == BACKEND_DOCKERFILE]
+    assert len(builds) == 1, f"nightly.yaml: expected one {BACKEND_DOCKERFILE} matrix entry, found {len(builds)}"
+    # The matrix value counts only if the build step still passes it on.
+    pushes = [step for step in job["steps"] if (step.get("with") or {}).get("file") == "${{ matrix.file }}"]
+    assert len(pushes) == 1, f"nightly.yaml: expected one build step for the matrix file, found {len(pushes)}"
+    assert "${{ matrix.build-args }}" in pushes[0]["with"].get("build-args", ""), "nightly.yaml's build step no longer passes the matrix build-args"
+    return _uv_extras(builds[0].get("build-args", ""), "nightly.yaml build-images")
+
+
+def test_release_backend_image_bakes_the_required_extras() -> None:
+    assert PUBLISHED_BACKEND_EXTRAS <= _release_backend_extras(), f"container.yaml's backend UV_EXTRAS must include {sorted(PUBLISHED_BACKEND_EXTRAS)}"
+
+
+def test_nightly_backend_image_bakes_the_release_extras() -> None:
+    assert _nightly_backend_extras() == _release_backend_extras(), "nightly.yaml's backend UV_EXTRAS differs from container.yaml's: the nightly chart would miss (or add) optional SDKs the release image has"
+
+
+def test_published_backend_extras_are_defined_by_the_backend_project() -> None:
+    # The #8311 failure: an extra the image build asks for, which the backend project does not re-export.
+    defined = set(tomllib.loads(BACKEND_PYPROJECT.read_text(encoding="utf-8"))["project"]["optional-dependencies"])
+    missing = (_release_backend_extras() | _nightly_backend_extras()) - defined
+    assert not missing, f"backend/pyproject.toml does not define {sorted(missing)}: the image build's uv sync --extra would fail at release time"
+
+
+def test_readme_build_example_matches_the_published_backend_extras() -> None:
+    builds = [line for line in README.read_text(encoding="utf-8").splitlines() if "docker build" in line and f"-f {BACKEND_DOCKERFILE}" in line]
+    assert len(builds) == 1, f"{README}: expected one backend docker build example, found {builds!r}"
+    # The README uses the comma form, optionally quoted.
+    extras = re.search(r"UV_EXTRAS=[\"']?([^\s\"']+)", builds[0])
+    assert extras is not None, f"{README}: the backend build example sets no UV_EXTRAS"
+    assert _split_uv_extras(extras.group(1)) == _release_backend_extras(), "deploy/helm/deer-flow/README.md's backend build example must use the published image's UV_EXTRAS"

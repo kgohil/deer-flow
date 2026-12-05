@@ -14,6 +14,53 @@ const figtree = localFont({
   variable: "--font-figtree",
 });
 
+const newsreader = localFont({
+  src: [
+    {
+      path: "./fonts/newsreader-latin.woff2",
+      weight: "400 600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/newsreader-italic-latin.woff2",
+      weight: "400 600",
+      style: "italic",
+    },
+  ],
+  variable: "--font-landing-serif",
+  display: "swap",
+  preload: false,
+});
+
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin.woff2",
+  weight: "400 700",
+  style: "normal",
+  variable: "--font-landing-sans",
+  display: "swap",
+  preload: false,
+});
+
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "400 600",
+  style: "normal",
+  variable: "--font-mono",
+  fallback: [
+    "ui-monospace",
+    "SFMono-Regular",
+    "Menlo",
+    "Monaco",
+    "Consolas",
+    "Liberation Mono",
+    "Courier New",
+    "monospace",
+  ],
+  adjustFontFallback: false,
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "Vexton",
   description: "A LangChain-based framework for building super agents.",
@@ -25,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang={DEFAULT_LOCALE}
-      className={figtree.variable}
+      className={`${figtree.variable} ${newsreader.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
       suppressContentEditableWarning
       suppressHydrationWarning
     >
