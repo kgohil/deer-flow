@@ -95,7 +95,7 @@ export function TodoList({
                   />
                   <QueueItemContent
                     className={cn(
-                      status === "in_progress" && "text-primary/70",
+                      status === "in_progress" && "text-primary",
                       status === "blocked" && "text-destructive",
                       status === "waiting" && "text-muted-foreground italic",
                     )}

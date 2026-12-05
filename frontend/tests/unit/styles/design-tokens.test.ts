@@ -58,11 +58,27 @@ describe("Vexton design tokens in globals.css", () => {
     expect(light["--radius"]).toBe("0.75rem");
   });
 
-  test("--muted is a tinted fill that stays visible on page and card", () => {
+  test("light --muted is a tinted fill that stays visible on page and card", () => {
     const muted = "color-mix(in oklch, var(--accent) 40%, var(--background))";
     expect(light["--muted"]).toBe(muted);
-    expect(dark["--muted"]).toBe(muted);
   });
+
+  for (const fill of ["--secondary", "--muted"] as const) {
+    test(`dark ${fill} is a hex fill visible on page and card and readable`, () => {
+      const value = dark[fill] ?? "";
+      expect(value).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(contrast(value, dark["--background"]!)).toBeGreaterThanOrEqual(
+        1.12,
+      );
+      expect(contrast(value, dark["--card"]!)).toBeGreaterThanOrEqual(1.12);
+      expect(
+        contrast(dark["--muted-foreground"]!, value),
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(dark["--foreground"]!, value)).toBeGreaterThanOrEqual(
+        4.5,
+      );
+    });
+  }
 
   const pairs = [
     ["--foreground", "--background"],

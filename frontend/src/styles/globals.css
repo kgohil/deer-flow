@@ -314,9 +314,9 @@ html.dark .shiki span {
   --popover-foreground: #f8fafc;
   --primary: #60a5fa;
   --primary-foreground: #020617;
-  --secondary: color-mix(in oklch, var(--accent) 55%, var(--background));
+  --secondary: #1e293b;
   --secondary-foreground: var(--foreground);
-  --muted: color-mix(in oklch, var(--accent) 40%, var(--background));
+  --muted: #1a2436;
   --muted-foreground: #94a3b8;
   --accent: #1e293b;
   --accent-foreground: #f8fafc;
