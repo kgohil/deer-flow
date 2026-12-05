@@ -1139,6 +1139,36 @@ def test_nightly_backend_image_bakes_the_release_extras() -> None:
     assert _nightly_backend_extras() == _release_backend_extras(), "nightly.yaml's backend UV_EXTRAS differs from container.yaml's: the nightly chart would miss (or add) optional SDKs the release image has"
 
 
+def _vexton_release_build_args(job_name: str) -> str:
+    job = _workflow_jobs("vexton-release.yaml")[job_name]
+    pushes = [step for step in job["steps"] if "build-args" in (step.get("with") or {})]
+    assert len(pushes) == 1, f"vexton-release.yaml {job_name}: expected one build step with build-args, found {len(pushes)}"
+    return pushes[0]["with"]["build-args"]
+
+
+def test_vexton_release_runs_only_on_fork_release_tags() -> None:
+    # Upstream owns the v* tags; a fork release must never reuse them.
+    # PyYAML reads the bare ``on`` key as boolean True.
+    workflow = yaml.safe_load((WORKFLOWS / "vexton-release.yaml").read_text(encoding="utf-8"))
+    assert workflow[True] == {"push": {"tags": ["vexton-v*"]}}
+
+
+def test_vexton_release_backend_image_matches_the_release_image_and_carries_the_tag() -> None:
+    build_args = _vexton_release_build_args("backend-container")
+    assert _uv_extras(build_args, "vexton-release.yaml backend-container") == _release_backend_extras()
+    assert "DEER_FLOW_RELEASE=${{ github.ref_name }}" in build_args, "the Gateway would not report which release it runs"
+
+
+def test_vexton_release_frontend_image_carries_the_tag() -> None:
+    assert "APP_VERSION=${{ github.ref_name }}" in _vexton_release_build_args("frontend-container")
+
+
+def test_backend_image_exposes_the_release_build_arg_to_the_gateway() -> None:
+    runtime_stage = (REPO_ROOT / BACKEND_DOCKERFILE).read_text(encoding="utf-8").rsplit("\nFROM ", 1)[1]
+    assert "ARG DEER_FLOW_RELEASE" in runtime_stage
+    assert "ENV DEER_FLOW_RELEASE=$DEER_FLOW_RELEASE" in runtime_stage
+
+
 def test_published_backend_extras_are_defined_by_the_backend_project() -> None:
     # The #8311 failure: an extra the image build asks for, which the backend project does not re-export.
     defined = set(tomllib.loads(BACKEND_PYPROJECT.read_text(encoding="utf-8"))["project"]["optional-dependencies"])
