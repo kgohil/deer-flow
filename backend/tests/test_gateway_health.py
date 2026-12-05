@@ -952,4 +952,4 @@ def test_health_liveness_route_stays_200_while_readiness_is_degraded(monkeypatch
     assert client.get("/health/ready").status_code == 503
     live = client.get("/health")
     assert live.status_code == 200
-    assert live.json() == {"status": "healthy", "service": "deer-flow-gateway"}
+    assert live.json() == {"status": "healthy", "service": "deer-flow-gateway", "release": "dev"}
