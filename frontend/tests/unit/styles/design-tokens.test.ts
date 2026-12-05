@@ -1,0 +1,82 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+import { describe, expect, test } from "@rstest/core";
+
+const css = readFileSync(
+  resolve(__dirname, "../../../src/styles/globals.css"),
+  "utf-8",
+);
+
+function tokenBlocks(selector: ":root" | ".dark") {
+  const escaped = selector.replace(".", "\\.");
+  const pattern = new RegExp(`(?:^|\\n)${escaped}\\s*\\{([^}]*)\\}`, "g");
+  return [...css.matchAll(pattern)]
+    .map((match) => match[1]!)
+    .filter((body) => /--background\s*:/.test(body));
+}
+
+function parseTokens(body: string) {
+  const tokens: Record<string, string> = {};
+  for (const [, name, value] of body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+    tokens[name!] = value!.trim();
+  }
+  return tokens;
+}
+
+function luminance(hex: string) {
+  const match = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!match) throw new Error(`Expected a 6-digit hex color, got "${hex}"`);
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const channel = parseInt(match[1]!.slice(i, i + 2), 16) / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+}
+
+function contrast(a: string, b: string) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi! + 0.05) / (lo! + 0.05);
+}
+
+const light = parseTokens(tokenBlocks(":root")[0] ?? "");
+const dark = parseTokens(tokenBlocks(".dark")[0] ?? "");
+
+describe("Vexton design tokens in globals.css", () => {
+  test("exactly one :root block and one .dark block define the color tokens", () => {
+    expect(tokenBlocks(":root")).toHaveLength(1);
+    expect(tokenBlocks(".dark")).toHaveLength(1);
+  });
+
+  test("brand values match Vexton", () => {
+    expect(light["--primary"]).toBe("#1d4ed8");
+    expect(dark["--primary"]).toBe("#60a5fa");
+    expect(light["--background"]).toBe("#fafafe");
+    expect(dark["--background"]).toBe("#020617");
+    expect(light["--radius"]).toBe("0.75rem");
+  });
+
+  const pairs = [
+    ["--foreground", "--background"],
+    ["--card-foreground", "--card"],
+    ["--popover-foreground", "--popover"],
+    ["--muted-foreground", "--background"],
+    ["--primary-foreground", "--primary"],
+    ["--accent-foreground", "--accent"],
+  ] as const;
+
+  for (const [mode, tokens] of [
+    ["light", light],
+    ["dark", dark],
+  ] as const) {
+    for (const [text, surface] of pairs) {
+      test(`${mode}: ${text} on ${surface} meets WCAG AA (4.5:1)`, () => {
+        expect(
+          contrast(tokens[text] ?? "", tokens[surface] ?? ""),
+        ).toBeGreaterThanOrEqual(4.5);
+      });
+    }
+  }
+});

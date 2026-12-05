@@ -17,34 +17,47 @@ The app has three surfaces that share one token set:
 
 ## Color
 
-Colors are shadcn-style semantic tokens in OKLCH, defined on `:root` and `.dark`
+Colors are shadcn-style semantic tokens taken from the Vexton theme
+(`vexton-ai/tooling/tailwind/theme.css`), defined as hex on `:root` and `.dark`
 in `globals.css` and exposed to Tailwind through `@theme inline`
-(`bg-background`, `text-muted-foreground`, `border-border`, ...).
+(`bg-background`, `text-muted-foreground`, `border-border`, ...). Tokens are
+mapped by role, not by name.
 
-- **Neutrals carry a warm tint.** Light surfaces use hue 87.47 at chroma 0.0098
-  (paper, not pure white). Dark surfaces use hue 106.64 at chroma 0.0036.
-- **Primary is pure black in light mode and pure white in dark mode.** There is
-  no brand hue; contrast does the work.
-- **The only chromatic UI color is the focus ring** (`--ring`, blue at hue 255)
-  plus `--destructive` (red). Charts use `--chart-1..5`.
+- **Neutrals are cool slate.** Light surfaces are a faint blue-white page
+  (`#fafafe`) with white cards; dark surfaces are slate 950/900.
+- **The brand hue is blue.** `--primary` is blue 700 in light mode and blue 400
+  in dark mode; `--ring` is blue 500 in both.
+- `--destructive` is red. Charts use `--chart-1..5` (blue, emerald, violet,
+  amber, cyan), the same in both modes.
+- **`--secondary` is a soft fill, not Vexton's dark solid.** It is
+  `color-mix(in oklch, var(--accent) 55%, var(--background))` with
+  `--secondary-foreground` = `--foreground`, because DeerFlow uses it for
+  secondary buttons and input fills.
+- **Sidebar tokens alias the main set**: `--sidebar` = `--card`, and
+  `--sidebar-{foreground,primary,primary-foreground,accent,accent-foreground,border,ring}`
+  point at their unprefixed token.
+- `tests/unit/styles/design-tokens.test.ts` pins the brand values and checks
+  WCAG AA (4.5:1) for the main text/surface pairs in both modes.
 
-| Token                  | Light                        | Dark                                 | Use                                 |
-| ---------------------- | ---------------------------- | ------------------------------------ | ----------------------------------- |
-| `--background`         | `oklch(0.9855 0.0098 87.47)` | `oklch(0.24 0.0036 106.64)`          | Page                                |
-| `--foreground`         | `oklch(0.145 0 0)`           | `oklch(0.985 0 0)`                   | Body text                           |
-| `--card` / `--popover` | `oklch(1 0.0098 87.47)`      | `oklch(0.238 / 0.205 0.0036 106.64)` | Raised surfaces, menus, popovers    |
-| `--primary`            | `oklch(0 0 0)`               | `oklch(1 0 0)`                       | Primary buttons, strongest emphasis |
-| `--secondary`          | `oklch(0.9455 0.0098 87.47)` | `oklch(0.3 0.0036 106.64)`           | Secondary buttons, input fills      |
-| `--muted-foreground`   | `oklch(0.556 0 0)`           | `oklch(0.708 0 0)`                   | Secondary text, captions            |
-| `--accent`             | `oklch(0.94 0.0098 87.47)`   | `oklch(0.32 0.0036 106.64)`          | Hover and active rows               |
-| `--border` / `--input` | `oklch(0.922 / 0.88 ...)`    | `oklch(1 0 0 / 10% / 15%)`           | Hairlines, field borders            |
-| `--ring`               | `oklch(0.58 0.18 255)`       | `oklch(0.74 0.16 255)`               | Focus outlines                      |
-| `--destructive`        | `oklch(0.577 0.245 27.3)`    | `oklch(0.704 0.191 22.2)`            | Errors, delete                      |
+| Token                  | Light                   | Dark                    | Use                                 |
+| ---------------------- | ----------------------- | ----------------------- | ----------------------------------- |
+| `--background`         | `#fafafe`               | `#020617`               | Page                                |
+| `--foreground`         | `#292b35`               | `#f8fafc`               | Body text                           |
+| `--card` / `--popover` | `#ffffff`               | `#0f172a`               | Raised surfaces, menus, popovers    |
+| `--primary`            | `#1d4ed8`               | `#60a5fa`               | Primary buttons, strongest emphasis |
+| `--primary-foreground` | `#ffffff`               | `#020617`               | Text on primary                     |
+| `--secondary`          | accent 55% + background | accent 55% + background | Secondary buttons, input fills      |
+| `--muted`              | `#f8fafc`               | `#020817`               | Muted fills                         |
+| `--muted-foreground`   | `#475569`               | `#94a3b8`               | Secondary text, captions            |
+| `--accent`             | `#ddddea`               | `#1e293b`               | Hover and active rows               |
+| `--border` / `--input` | `#e3ebf6` / `#8491a3`   | `#2b303d` / `#64748b`   | Hairlines, field borders            |
+| `--ring`               | `#3b82f6`               | `#3b82f6`               | Focus outlines                      |
+| `--destructive`        | `#b91c1c`               | `#f87171`               | Errors, delete                      |
 
 Rules:
 
 - Use semantic tokens, never raw hex or Tailwind palette colors, in app and docs
-  UI. Exceptions that exist today are listed under **Known exceptions**.
+  UI. Raw hex belongs only in the `:root` / `.dark` token blocks. Exceptions that exist today are listed under **Known exceptions**.
 - Tints are `color-mix(in oklch, var(--token) N%, transparent)` or Tailwind
   opacity modifiers (`bg-secondary/60`), so they follow the theme.
 - Theme switching is `next-themes` with `attribute="class"` and system default.
@@ -65,8 +78,8 @@ Rules:
 
 ## Shape, spacing, elevation
 
-- **Radius**: `--radius` is 10px. `rounded-md` (8px) for controls, `rounded-lg`
-  (10px) for cards and panels, `rounded-xl`+ only for large containers. Keep
+- **Radius**: `--radius` is 12px (`0.75rem`). `rounded-md` (10px) for controls,
+  `rounded-lg` (12px) for cards and panels, `rounded-xl`+ only for large containers. Keep
   radii consistent within one component.
 - **Spacing**: Tailwind's 4px scale. Page gutters are `px-4` on mobile.
 - **Width**: `.container-md` steps 40/48/64/80rem; workspace panes use
