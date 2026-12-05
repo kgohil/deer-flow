@@ -138,7 +138,7 @@ _HUMAN_MESSAGE_ID_NAMESPACE = uuid.UUID("5b7c1e0e-8f5a-4d43-9a63-0c5b2f1d7e21")
 # active run: the redelivery's input differs (re-ingested attachments get new
 # names), or the run is live on a peer whose stream this instance cannot read.
 _ADMITTED_RUN_CONFLICT_DETAILS = ("Idempotency-Key already used", "is not active on this worker and cannot be streamed")
-ALREADY_ADMITTED_MESSAGE = "This message is already being processed. Its answer will appear in this conversation in DeerFlow."
+ALREADY_ADMITTED_MESSAGE = "This message is already being processed. Its answer will appear in this conversation in Vexton."
 _LIVE_RUN_STATUSES = frozenset({"pending", "running"})
 
 
@@ -235,8 +235,8 @@ class StalePinRecovery(NamedTuple):
     resolved: bool
 
 
-BOUND_IDENTITY_REQUIRED_MESSAGE = "Connect this channel from DeerFlow Settings, complete the in-channel connect step, then send your message again."
-BOUND_IDENTITY_UNAVAILABLE_MESSAGE = "Channel connection verification is temporarily unavailable. Please try again later or contact the DeerFlow operator."
+BOUND_IDENTITY_REQUIRED_MESSAGE = "Connect this channel from Vexton Settings, complete the in-channel connect step, then send your message again."
+BOUND_IDENTITY_UNAVAILABLE_MESSAGE = "Channel connection verification is temporarily unavailable. Please try again later or contact the Vexton operator."
 # Inbound-redelivery dedup window. The dedupe state lives in
 # ``self._inbound_dedupe_store``: the default in-process Memory store is
 # local to this Gateway process (a recorded key survives only for the store's
@@ -3936,7 +3936,7 @@ class ChannelManager:
         if msg.metadata.get("chat_type") != "p2p":
             return "Tasks are available in bound Feishu private chats."
         if self._dispatch_coordination_task is None:
-            return "Tasks are unavailable on this DeerFlow deployment."
+            return "Tasks are unavailable on this Vexton deployment."
         parts = args.split(maxsplit=1)
         if len(parts) != 2 or parts[0].lower() != FEISHU_TASK_START_SUBCOMMAND or not 0 < len(parts[1]) <= 16384:
             return "Usage: /task start <objective> (up to 16,384 characters)"
@@ -3947,7 +3947,7 @@ class ChannelManager:
             view = await self._dispatch_coordination_task(msg, request_id=request_id, objective=parts[1], notify_completion=True)
         except AgentRunError as exc:
             if exc.status_code == 403:
-                return "Your DeerFlow account or this private chat is not authorized to start tasks."
+                return "Your Vexton account or this private chat is not authorized to start tasks."
             logger.warning("Feishu task submission failed (%s)", exc.status_code)
             return "Could not start the task. Try again later."
         except TaskConflict:
