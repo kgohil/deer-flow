@@ -233,7 +233,11 @@ export function MessageListItem({
       from={isHuman ? "user" : "assistant"}
     >
       <MessageContent
-        className={isHuman ? "w-fit" : "w-full"}
+        className={
+          isHuman
+            ? "group-[.is-user]:bg-primary/10 dark:group-[.is-user]:bg-primary/20 w-fit"
+            : "w-full"
+        }
         message={message}
         isLoading={isLoading}
         threadId={threadId}

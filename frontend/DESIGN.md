@@ -70,6 +70,8 @@ Rules:
   that exist today are listed under **Known exceptions**.
 - Tints are `color-mix(in oklch, var(--token) N%, transparent)` or Tailwind
   opacity modifiers (`bg-secondary/60`), so they follow the theme.
+- The user's chat message bubble is a brand tint: `bg-primary/10` in light mode
+  and `bg-primary/20` in dark mode, set in `message-list-item.tsx`.
 - Theme switching is `next-themes` with `attribute="class"` and system default.
   Every new color must work in both modes; check both before shipping.
 
