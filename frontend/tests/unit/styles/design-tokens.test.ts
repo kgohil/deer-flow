@@ -58,10 +58,26 @@ describe("Vexton design tokens in globals.css", () => {
     expect(light["--radius"]).toBe("0.75rem");
   });
 
-  test("light --muted is a tinted fill that stays visible on page and card", () => {
-    const muted = "color-mix(in oklch, var(--accent) 40%, var(--background))";
-    expect(light["--muted"]).toBe(muted);
-  });
+  // A browser can drop the hue of an oklch color-mix of two near-grey colors
+  // and paint the fill pink, so the light fills are plain cool hex values.
+  for (const fill of ["--secondary", "--muted"] as const) {
+    test(`light ${fill} is a cool hex fill distinct from page and card`, () => {
+      const value = light[fill] ?? "";
+      expect(value).toMatch(/^#[0-9a-f]{6}$/i);
+      const [red, , blue] = [1, 3, 5].map((i) =>
+        parseInt(value.slice(i, i + 2), 16),
+      );
+      expect(blue!).toBeGreaterThan(red!);
+      expect(value).not.toBe(light["--background"]);
+      expect(value).not.toBe(light["--card"]);
+      expect(
+        contrast(light["--muted-foreground"]!, value),
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(light["--foreground"]!, value)).toBeGreaterThanOrEqual(
+        4.5,
+      );
+    });
+  }
 
   for (const fill of ["--secondary", "--muted"] as const) {
     test(`dark ${fill} is a hex fill visible on page and card and readable`, () => {

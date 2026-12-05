@@ -30,15 +30,16 @@ mapped by role, not by name.
 - `--destructive` is red. Charts use `--chart-1..5` (blue, emerald, violet,
   amber, cyan), the same in both modes.
 - **`--secondary` is a soft fill, not Vexton's dark solid.** In light mode it
-  is `color-mix(in oklch, var(--accent) 55%, var(--background))`; in dark mode
+  is `#eaeaf3`, between `--accent` and `--background`; in dark mode
   it is `#1e293b` (equal to `--accent`), because the mix is invisible on dark
   cards. `--secondary-foreground` = `--foreground`, because DeerFlow uses it for
   secondary buttons and input fills.
 - **`--muted` is a tinted fill, not Vexton's value.** Vexton's muted equals the
   page background, so `bg-muted` chips, code blocks and tool output would lose
-  their fill. In light mode it is
-  `color-mix(in oklch, var(--accent) 40%, var(--background))`; in dark mode it
-  is `#1a2436`, a little quieter than `--secondary`. Both dark fills keep at
+  their fill. In light mode it is `#eeeef6`; in dark mode it
+  is `#1a2436`, a little quieter than `--secondary`. The light fills are plain
+  hex because an `oklch` `color-mix` of two near-grey colors can lose its hue
+  and render pink. Both dark fills keep at
   least 1.12:1 against `--background` and `--card`, and `--foreground` and
   `--muted-foreground` stay at 4.5:1 or more on them.
 - **Sidebar tokens alias the main set**: `--sidebar` = `--card`, and the other
@@ -47,20 +48,20 @@ mapped by role, not by name.
 - `tests/unit/styles/design-tokens.test.ts` pins the brand values and checks
   WCAG AA (4.5:1) for the main text/surface pairs in both modes.
 
-| Token                  | Light                   | Dark                  | Use                                                            |
-| ---------------------- | ----------------------- | --------------------- | -------------------------------------------------------------- |
-| `--background`         | `#fafafe`               | `#020617`             | Page                                                           |
-| `--foreground`         | `#292b35`               | `#f8fafc`             | Body text                                                      |
-| `--card` / `--popover` | `#ffffff`               | `#0f172a`             | Raised surfaces, menus, popovers                               |
-| `--primary`            | `#1d4ed8`               | `#60a5fa`             | Brand accent: links, primary buttons; not for strong body text |
-| `--primary-foreground` | `#ffffff`               | `#020617`             | Text on primary                                                |
-| `--secondary`          | accent 55% + background | `#1e293b`             | Secondary buttons, input fills                                 |
-| `--muted`              | accent 40% + background | `#1a2436`             | Muted fills, code chips                                        |
-| `--muted-foreground`   | `#475569`               | `#94a3b8`             | Secondary text, captions                                       |
-| `--accent`             | `#ddddea`               | `#1e293b`             | Hover and active rows                                          |
-| `--border` / `--input` | `#e3ebf6` / `#8491a3`   | `#2b303d` / `#64748b` | Hairlines, field borders                                       |
-| `--ring`               | `#3b82f6`               | `#3b82f6`             | Focus outlines                                                 |
-| `--destructive`        | `#b91c1c`               | `#f87171`             | Errors, delete                                                 |
+| Token                  | Light                 | Dark                  | Use                                                            |
+| ---------------------- | --------------------- | --------------------- | -------------------------------------------------------------- |
+| `--background`         | `#fafafe`             | `#020617`             | Page                                                           |
+| `--foreground`         | `#292b35`             | `#f8fafc`             | Body text                                                      |
+| `--card` / `--popover` | `#ffffff`             | `#0f172a`             | Raised surfaces, menus, popovers                               |
+| `--primary`            | `#1d4ed8`             | `#60a5fa`             | Brand accent: links, primary buttons; not for strong body text |
+| `--primary-foreground` | `#ffffff`             | `#020617`             | Text on primary                                                |
+| `--secondary`          | `#eaeaf3`             | `#1e293b`             | Secondary buttons, input fills                                 |
+| `--muted`              | `#eeeef6`             | `#1a2436`             | Muted fills, code chips                                        |
+| `--muted-foreground`   | `#475569`             | `#94a3b8`             | Secondary text, captions                                       |
+| `--accent`             | `#ddddea`             | `#1e293b`             | Hover and active rows                                          |
+| `--border` / `--input` | `#e3ebf6` / `#8491a3` | `#2b303d` / `#64748b` | Hairlines, field borders                                       |
+| `--ring`               | `#3b82f6`             | `#3b82f6`             | Focus outlines                                                 |
+| `--destructive`        | `#b91c1c`             | `#f87171`             | Errors, delete                                                 |
 
 Rules:
 
