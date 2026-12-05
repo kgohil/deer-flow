@@ -74,8 +74,12 @@ Rules:
   `next/font/local` in the root layout as `--font-figtree`. The platform UI
   stack (`ui-sans-serif, system-ui`) follows as the fallback. Used for all UI
   and body text.
-- **Serif** (Tailwind `font-serif`): reserved for the **DeerFlow wordmark** and
-  a few brand moments (header, footer quote, auth pages, workspace header).
+- **Wordmark**: the app shows the **Vexton logo image**, not text. Use
+  `BrandLogo` (`src/components/brand-logo.tsx`) on the auth pages, the
+  workspace header and the share page. It swaps the dark-ink file for the white
+  file in dark mode and carries the accessible name "Vexton". The serif font is
+  no longer used for the brand.
+- **Serif** (Tailwind `font-serif`): left only on the landing pages.
   Don't use it for UI labels or body text.
 - **Mono** (`font-mono`): code, paths, IDs, token counts.
 - Dark mode sets `font-weight: 300` on `.dark` to offset light-on-dark bloom.

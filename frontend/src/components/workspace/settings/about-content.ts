@@ -4,7 +4,9 @@
  */
 import { APP_VERSION } from "@/version";
 
-export const aboutMarkdown = `# 🦌 [About DeerFlow ${APP_VERSION}](https://github.com/bytedance/deer-flow)
+export const aboutMarkdown = `Vexton is built on DeerFlow, an open-source agent harness (MIT License).
+
+# 🦌 [About DeerFlow ${APP_VERSION}](https://github.com/bytedance/deer-flow)
 
 > **From Open Source, Back to Open Source**
 

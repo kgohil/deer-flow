@@ -32,3 +32,14 @@ test("aboutMarkdown heading reflects the package version when env is unset", asy
   // `About DeerFlow undefined]`), not just removal of the old literal.
   expect(aboutMarkdown).toContain(`[About DeerFlow ${APP_VERSION}]`);
 });
+
+test("aboutMarkdown opens with the Vexton attribution and keeps the MIT notice", async () => {
+  const { aboutMarkdown } =
+    await import("@/components/workspace/settings/about-content");
+  expect(aboutMarkdown.split("\n")[0]).toBe(
+    "Vexton is built on DeerFlow, an open-source agent harness (MIT License).",
+  );
+  expect(aboutMarkdown).toContain(
+    "DeerFlow is proudly open source and distributed under the **MIT License**.",
+  );
+});

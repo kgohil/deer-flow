@@ -15,7 +15,7 @@ const figtree = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "DeerFlow",
+  title: "Vexton",
   description: "A LangChain-based framework for building super agents.",
 };
 

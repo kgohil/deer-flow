@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -120,8 +121,8 @@ export function SharePage({ token }: { token: string }) {
     <main className="mx-auto min-h-screen max-w-5xl space-y-6 px-4 py-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b pb-5">
         <div>
-          <Link href="/" className="font-serif text-2xl">
-            DeerFlow
+          <Link href="/" className="inline-block">
+            <BrandLogo size={32} />
           </Link>
           <p className="text-muted-foreground mt-1 text-sm">
             {labels.readOnly}

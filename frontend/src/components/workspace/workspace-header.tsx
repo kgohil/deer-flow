@@ -4,6 +4,7 @@ import { MessageSquarePlus } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { BrandLogo } from "@/components/brand-logo";
 import {
   SidebarMenu,
   SidebarMenuButton,
@@ -34,11 +35,11 @@ export function WorkspaceHeader({ className }: { className?: string }) {
           <div className="group-has-data-[collapsible=icon]/sidebar-wrapper:-translate-y flex w-full cursor-pointer items-center justify-center">
             <div
               className={cn(
-                "text-primary block pt-1 font-serif group-hover/workspace-header:hidden",
+                "block pt-1 group-hover/workspace-header:hidden",
                 isMobile && "hidden",
               )}
             >
-              DF
+              <BrandLogo size={24} />
             </div>
             <WorkspaceSidebarTrigger
               className={cn(
@@ -50,12 +51,12 @@ export function WorkspaceHeader({ className }: { className?: string }) {
         ) : (
           <div className="flex items-center justify-between gap-2">
             {env.NEXT_PUBLIC_STATIC_WEBSITE_ONLY === "true" ? (
-              <Link href="/" className="text-primary ml-2 font-serif">
-                DeerFlow
+              <Link href="/" className="ml-2">
+                <BrandLogo size={28} />
               </Link>
             ) : (
-              <div className="text-primary ml-2 cursor-default font-serif">
-                DeerFlow
+              <div className="ml-2 cursor-default">
+                <BrandLogo size={28} />
               </div>
             )}
             <WorkspaceSidebarTrigger />
