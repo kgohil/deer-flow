@@ -33,9 +33,13 @@ mapped by role, not by name.
   `color-mix(in oklch, var(--accent) 55%, var(--background))` with
   `--secondary-foreground` = `--foreground`, because DeerFlow uses it for
   secondary buttons and input fills.
-- **Sidebar tokens alias the main set**: `--sidebar` = `--card`, and
-  `--sidebar-{foreground,primary,primary-foreground,accent,accent-foreground,border,ring}`
-  point at their unprefixed token.
+- **`--muted` is a tinted fill, not Vexton's value.** Vexton's muted equals the
+  page background, so `bg-muted` chips, code blocks and tool output would lose
+  their fill. It is `color-mix(in oklch, var(--accent) 40%, var(--background))`
+  in both modes, visible on `--background` and `--card`.
+- **Sidebar tokens alias the main set**: `--sidebar` = `--card`, and the other
+  `--sidebar-*` tokens (foreground, primary, primary-foreground, accent,
+  accent-foreground, border, ring) point at their unprefixed token.
 - `tests/unit/styles/design-tokens.test.ts` pins the brand values and checks
   WCAG AA (4.5:1) for the main text/surface pairs in both modes.
 
@@ -47,7 +51,7 @@ mapped by role, not by name.
 | `--primary`            | `#1d4ed8`               | `#60a5fa`               | Primary buttons, strongest emphasis |
 | `--primary-foreground` | `#ffffff`               | `#020617`               | Text on primary                     |
 | `--secondary`          | accent 55% + background | accent 55% + background | Secondary buttons, input fills      |
-| `--muted`              | `#f8fafc`               | `#020817`               | Muted fills                         |
+| `--muted`              | accent 40% + background | accent 40% + background | Muted fills, code chips             |
 | `--muted-foreground`   | `#475569`               | `#94a3b8`               | Secondary text, captions            |
 | `--accent`             | `#ddddea`               | `#1e293b`               | Hover and active rows               |
 | `--border` / `--input` | `#e3ebf6` / `#8491a3`   | `#2b303d` / `#64748b`   | Hairlines, field borders            |
@@ -57,7 +61,8 @@ mapped by role, not by name.
 Rules:
 
 - Use semantic tokens, never raw hex or Tailwind palette colors, in app and docs
-  UI. Raw hex belongs only in the `:root` / `.dark` token blocks. Exceptions that exist today are listed under **Known exceptions**.
+  UI. Raw hex belongs only in the `:root` / `.dark` token blocks. Exceptions
+  that exist today are listed under **Known exceptions**.
 - Tints are `color-mix(in oklch, var(--token) N%, transparent)` or Tailwind
   opacity modifiers (`bg-secondary/60`), so they follow the theme.
 - Theme switching is `next-themes` with `attribute="class"` and system default.

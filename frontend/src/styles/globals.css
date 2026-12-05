@@ -278,7 +278,7 @@
   --primary-foreground: #ffffff;
   --secondary: color-mix(in oklch, var(--accent) 55%, var(--background));
   --secondary-foreground: var(--foreground);
-  --muted: #f8fafc;
+  --muted: color-mix(in oklch, var(--accent) 40%, var(--background));
   --muted-foreground: #475569;
   --accent: #ddddea;
   --accent-foreground: #292b35;
@@ -316,7 +316,7 @@ html.dark .shiki span {
   --primary-foreground: #020617;
   --secondary: color-mix(in oklch, var(--accent) 55%, var(--background));
   --secondary-foreground: var(--foreground);
-  --muted: #020817;
+  --muted: color-mix(in oklch, var(--accent) 40%, var(--background));
   --muted-foreground: #94a3b8;
   --accent: #1e293b;
   --accent-foreground: #f8fafc;

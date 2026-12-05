@@ -58,11 +58,19 @@ describe("Vexton design tokens in globals.css", () => {
     expect(light["--radius"]).toBe("0.75rem");
   });
 
+  test("--muted is a tinted fill that stays visible on page and card", () => {
+    const muted = "color-mix(in oklch, var(--accent) 40%, var(--background))";
+    expect(light["--muted"]).toBe(muted);
+    expect(dark["--muted"]).toBe(muted);
+  });
+
   const pairs = [
     ["--foreground", "--background"],
     ["--card-foreground", "--card"],
     ["--popover-foreground", "--popover"],
     ["--muted-foreground", "--background"],
+    ["--muted-foreground", "--card"],
+    ["--muted-foreground", "--accent"],
     ["--primary-foreground", "--primary"],
     ["--accent-foreground", "--accent"],
   ] as const;
