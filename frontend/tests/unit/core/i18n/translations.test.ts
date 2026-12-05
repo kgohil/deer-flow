@@ -26,15 +26,6 @@ describe("core copy loading", () => {
 });
 
 describe("product name in copy", () => {
-  // These strings name or link to the DeerFlow open-source project itself
-  // (its website, its GitHub repository and the About attribution page).
-  const deerFlowAttribution = new Set([
-    "workspace.officialWebsite",
-    "workspace.githubTooltip",
-    "workspace.visitGithub",
-    "workspace.about",
-  ]);
-
   function pathsContaining(
     text: string,
     value: unknown,
@@ -55,11 +46,8 @@ describe("product name in copy", () => {
   it.each([
     ["en-US", enUS],
     ["zh-CN", zhCN],
-  ])("%s calls the product Vexton outside DeerFlow attribution", (_, copy) => {
-    const named = pathsContaining("DeerFlow", copy).filter(
-      (path) => !deerFlowAttribution.has(path),
-    );
-    expect(named).toEqual([]);
+  ])("%s never names DeerFlow", (_, copy) => {
+    expect(pathsContaining("DeerFlow", copy)).toEqual([]);
   });
 
   it.each([
