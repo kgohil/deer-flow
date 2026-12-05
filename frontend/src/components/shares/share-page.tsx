@@ -122,7 +122,7 @@ export function SharePage({ token }: { token: string }) {
       <header className="flex flex-wrap items-center justify-between gap-4 border-b pb-5">
         <div>
           <Link href="/" className="inline-block">
-            <BrandLogo size={32} />
+            <BrandLogo size={32} className="text-2xl" />
           </Link>
           <p className="text-muted-foreground mt-1 text-sm">
             {labels.readOnly}

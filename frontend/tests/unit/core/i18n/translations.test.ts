@@ -35,14 +35,18 @@ describe("product name in copy", () => {
     "workspace.about",
   ]);
 
-  function textsNamingDeerFlow(value: unknown, path: string[] = []): string[] {
+  function pathsContaining(
+    text: string,
+    value: unknown,
+    path: string[] = [],
+  ): string[] {
     if (typeof value === "string" || typeof value === "function") {
       // A function's source holds its template literal copy.
-      return String(value).includes("DeerFlow") ? [path.join(".")] : [];
+      return String(value).includes(text) ? [path.join(".")] : [];
     }
     if (value && typeof value === "object") {
       return Object.entries(value).flatMap(([key, child]) =>
-        textsNamingDeerFlow(child, [...path, key]),
+        pathsContaining(text, child, [...path, key]),
       );
     }
     return [];
@@ -52,7 +56,7 @@ describe("product name in copy", () => {
     ["en-US", enUS],
     ["zh-CN", zhCN],
   ])("%s calls the product Vexton outside DeerFlow attribution", (_, copy) => {
-    const named = textsNamingDeerFlow(copy).filter(
+    const named = pathsContaining("DeerFlow", copy).filter(
       (path) => !deerFlowAttribution.has(path),
     );
     expect(named).toEqual([]);
@@ -62,6 +66,6 @@ describe("product name in copy", () => {
     ["en-US", enUS],
     ["zh-CN", zhCN],
   ])("%s drops the deer emoji", (_, copy) => {
-    expect(JSON.stringify(copy)).not.toContain("🦌");
+    expect(pathsContaining("🦌", copy)).toEqual([]);
   });
 });

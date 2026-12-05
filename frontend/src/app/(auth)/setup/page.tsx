@@ -237,7 +237,7 @@ export default function SetupPage() {
     return (
       <div className="bg-background flex min-h-screen items-center justify-center">
         <FlickeringGrid
-          className="absolute inset-0 z-0 mask-[url(/images/deer.svg)] mask-size-[100vw] mask-center mask-no-repeat md:mask-size-[72vh]"
+          className="absolute inset-0 z-0 mask-[url(/images/vexton-logo-light.svg)] mask-size-[100vw] mask-center mask-no-repeat md:mask-size-[72vh]"
           squareSize={4}
           gridGap={4}
           color={actualTheme === "dark" ? "white" : "black"}
@@ -247,7 +247,7 @@ export default function SetupPage() {
         <div className="border-border/20 bg-background/5 w-full max-w-md space-y-6 rounded-3xl border p-8 backdrop-blur-sm">
           <div className="text-center">
             <h1>
-              <BrandLogo size={48} className="mx-auto" />
+              <BrandLogo size={40} className="text-3xl" />
             </h1>
             <p className="text-muted-foreground mt-2">Create admin account</p>
             <p className="text-muted-foreground mt-1 text-xs">
@@ -314,7 +314,7 @@ export default function SetupPage() {
   return (
     <div className="bg-background flex min-h-screen items-center justify-center">
       <FlickeringGrid
-        className="absolute inset-0 z-0 mask-[url(/images/deer.svg)] mask-size-[100vw] mask-center mask-no-repeat md:mask-size-[72vh]"
+        className="absolute inset-0 z-0 mask-[url(/images/vexton-logo-light.svg)] mask-size-[100vw] mask-center mask-no-repeat md:mask-size-[72vh]"
         squareSize={4}
         gridGap={4}
         color={actualTheme === "dark" ? "white" : "black"}
@@ -324,7 +324,7 @@ export default function SetupPage() {
       <div className="border-border/20 bg-background/5 w-full max-w-md space-y-6 rounded-3xl border p-8 backdrop-blur-sm">
         <div className="text-center">
           <h1>
-            <BrandLogo size={48} className="mx-auto" />
+            <BrandLogo size={40} className="text-3xl" />
           </h1>
           <p className="text-muted-foreground mt-2">
             Complete admin account setup

@@ -74,11 +74,13 @@ Rules:
   `next/font/local` in the root layout as `--font-figtree`. The platform UI
   stack (`ui-sans-serif, system-ui`) follows as the fallback. Used for all UI
   and body text.
-- **Wordmark**: the app shows the **Vexton logo image**, not text. Use
-  `BrandLogo` (`src/components/brand-logo.tsx`) on the auth pages, the
-  workspace header and the share page. It swaps the dark-ink file for the white
-  file in dark mode and carries the accessible name "Vexton". The serif font is
-  no longer used for the brand.
+- **Wordmark**: the brand is the **Vexton symbol plus the word "Vexton"** in
+  Figtree semibold. Use `BrandLogo` (`src/components/brand-logo.tsx`) on the
+  auth pages, the workspace header and the share page; set the label size with
+  `className`. It swaps the dark-ink symbol for the white one in dark mode, and
+  the name is read once. `withLabel={false}` shows the symbol alone (collapsed
+  sidebar), and then the symbol carries the name "Vexton". The serif font is no
+  longer used for the brand.
 - **Serif** (Tailwind `font-serif`): left only on the landing pages.
   Don't use it for UI labels or body text.
 - **Mono** (`font-mono`): code, paths, IDs, token counts.

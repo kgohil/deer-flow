@@ -62,6 +62,7 @@ describe("checkAgentName", () => {
     await expect(checkAgentName("dealagent")).rejects.toMatchObject({
       name: "AgentNameCheckError",
       reason: "backend_unreachable",
+      message: "Could not reach the Vexton backend.",
     });
   });
 
@@ -74,6 +75,7 @@ describe("checkAgentName", () => {
       await expect(checkAgentName("dealagent")).rejects.toMatchObject({
         name: "AgentNameCheckError",
         reason: "backend_unreachable",
+        message: "Could not reach the Vexton backend.",
       });
     },
   );
