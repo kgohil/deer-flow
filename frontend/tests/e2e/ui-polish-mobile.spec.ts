@@ -52,17 +52,21 @@ test.describe("UI polish mobile regressions", () => {
     mockLangGraphAPI(page);
     await page.goto("/workspace/chats/new");
 
-    const readRing = () =>
-      page.evaluate(() =>
-        getComputedStyle(document.documentElement)
-          .getPropertyValue("--ring")
-          .trim(),
+    const readToken = (name: string) =>
+      page.evaluate(
+        (token) =>
+          getComputedStyle(document.documentElement)
+            .getPropertyValue(token)
+            .trim(),
+        name,
       );
+    const readRing = () => readToken("--ring");
 
     await page.evaluate(() =>
       document.documentElement.classList.remove("dark"),
     );
     const lightRing = await readRing();
+    const lightBackground = await readToken("--background");
     expect(lightRing).not.toBe("transparent");
     expect(lightRing).not.toBe("");
 
@@ -71,8 +75,9 @@ test.describe("UI polish mobile regressions", () => {
     expect(darkRing).not.toBe("transparent");
     expect(darkRing).not.toBe("");
 
-    // The two themes must resolve to different ring tokens, otherwise the test
-    // would pass trivially if <html> were stuck in one mode.
-    expect(darkRing).not.toBe(lightRing);
+    // The Vexton ring is the same blue in both themes, so the page background
+    // proves the theme switched; otherwise the test would pass trivially if
+    // <html> were stuck in one mode.
+    expect(await readToken("--background")).not.toBe(lightBackground);
   });
 });
