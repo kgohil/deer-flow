@@ -233,11 +233,7 @@ export function MessageListItem({
       from={isHuman ? "user" : "assistant"}
     >
       <MessageContent
-        className={
-          isHuman
-            ? "group-[.is-user]:bg-muted w-fit group-[.is-user]:rounded-xl group-[.is-user]:py-2"
-            : "w-full"
-        }
+        className={isHuman ? "w-fit" : "w-full"}
         message={message}
         isLoading={isLoading}
         threadId={threadId}
@@ -633,7 +629,7 @@ function MessageContent_({
             </div>
           </div>
         ) : contentToDisplay ? (
-          <AIElementMessageContent className="w-full max-w-full">
+          <AIElementMessageContent className="group-[.is-user]:bg-muted w-full max-w-full group-[.is-user]:rounded-xl group-[.is-user]:py-2">
             <HumanMessageText content={contentToDisplay} />
           </AIElementMessageContent>
         ) : null}
