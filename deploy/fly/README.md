@@ -36,7 +36,10 @@ Type the password into the browser's prompt. A URL of the form
 `https://preview:<password>@host/` loads the page but the browser then refuses
 the page's own `fetch()` calls, and the UI reports the Gateway as unavailable.
 
-After the wall, complete `/setup` once per preview to create the admin account.
+Each preview creates its admin account itself when it boots. After the wall, log
+in with the `PREVIEW_ADMIN_EMAIL` address (default `admin@vexton.ai`) and the
+same `PREVIEW_PASSWORD`. Use `/setup` only when the container log reports that
+admin seeding failed.
 
 ## One-time setup
 
@@ -49,7 +52,9 @@ Repository secrets (Settings → Secrets and variables → Actions):
 | `PREVIEW_GEMINI_API_KEY` | A Gemini key with a low spend cap, used only by previews |
 
 Optional repository variables: `FLY_ORG` (default `personal`) and `FLY_REGION`
-(default `iad`).
+(default `iad`). The container also reads the optional environment variable
+`PREVIEW_ADMIN_EMAIL` (default `admin@vexton.ai`); the workflow does not pass
+it, so set it on the Fly app or with `docker run -e` to change the login.
 
 ## Try the image locally
 

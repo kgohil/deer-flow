@@ -134,3 +134,52 @@ def test_preview_workflow_keeps_secrets_out_of_the_image() -> None:
     for step in build_steps:
         assert "secrets." not in str(step.get("with") or {}) + str(step.get("env") or {}) + (step.get("run") or "")
     assert "secrets set" in text
+
+
+# --- First login: a preview arrives with its admin account ---
+
+
+def _seed_admin(status: int) -> tuple[subprocess.CompletedProcess[str], list[tuple[str, dict]]]:
+    import json
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    seen: list[tuple[str, dict]] = []
+
+    class Gateway(BaseHTTPRequestHandler):
+        def do_POST(self):
+            seen.append((self.path, json.loads(self.rfile.read(int(self.headers["Content-Length"])))))
+            self.send_response(status)
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Gateway)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        env = {"PREVIEW_PASSWORD": 'wall "pass" $1', "PREVIEW_ADMIN_EMAIL": "owner@vexton.ai"}
+        return _entrypoint("seed-admin", f"http://127.0.0.1:{server.server_port}", env=env), seen
+    finally:
+        server.shutdown()
+
+
+def test_preview_creates_its_admin_account_with_the_wall_password():
+    result, seen = _seed_admin(201)
+
+    assert result.returncode == 0, result.stderr
+    assert seen == [("/api/v1/auth/initialize", {"email": "owner@vexton.ai", "password": 'wall "pass" $1'})]
+    assert "wall" not in result.stdout + result.stderr
+
+
+def test_preview_restart_keeps_the_existing_admin_account():
+    result, _ = _seed_admin(409)
+
+    assert result.returncode == 0, result.stderr
+
+
+def test_preview_reports_an_admin_account_it_could_not_create():
+    result, _ = _seed_admin(422)
+
+    assert result.returncode != 0
+    assert "422" in result.stderr
