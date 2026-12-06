@@ -433,7 +433,7 @@ export default function NewAgentPage() {
               />
             </div>
 
-            <div className="bg-background flex shrink-0 justify-center border-t px-4 py-4">
+            <div className="bg-card flex shrink-0 justify-center border-t px-4 py-4">
               <div className="w-full max-w-(--container-width-md)">
                 {agent ? (
                   <div className="flex flex-col items-center gap-4 rounded-2xl border py-8 text-center">

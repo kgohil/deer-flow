@@ -131,7 +131,9 @@ py-2`, no border, set in `message-list-item.tsx`. Tool and step cards are
   The main panel is a card that floats beside it: `bg-card`, `md:border`,
   `md:rounded-2xl`, inset by `md:my-2 md:mr-2` (`workspace-content.tsx`).
   Page containers fill the panel (`h-full`), not the viewport. Title rows sit
-  on the panel with a `border-b` hairline.
+  on the panel with a `border-b` hairline. Opaque fills and scroll masks inside
+  the panel use `bg-card`; a `bg-background` fill there shows as a dark block.
+  Check this after every upstream merge.
 - **Nav rows**: 36px rows, 12px gap, 20px icons, `rounded-lg`; the active row
   is a card chip with a hairline and semibold text. These rules live in
   `globals.css` and target the sidebar primitive's data attributes, so the
