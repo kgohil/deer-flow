@@ -369,6 +369,8 @@ export const enUS: Translations = {
     renameFailed: "Failed to rename thread.",
     share: "Share",
     openInNewWindow: "Open in new window",
+    fullScreen: "Full screen",
+    exitFullScreen: "Exit full screen",
     close: "Close",
     more: "More",
     search: "Search",

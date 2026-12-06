@@ -348,6 +348,8 @@ export const zhCN: Translations = {
     renameFailed: "重命名会话失败。",
     share: "分享",
     openInNewWindow: "在新窗口打开",
+    fullScreen: "全屏",
+    exitFullScreen: "退出全屏",
     close: "关闭",
     more: "更多",
     search: "搜索",

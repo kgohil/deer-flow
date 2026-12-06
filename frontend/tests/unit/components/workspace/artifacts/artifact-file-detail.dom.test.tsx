@@ -1,7 +1,7 @@
 import type { Message } from "@langchain/langgraph-sdk";
 import { afterEach, beforeEach, describe, expect, it, rs } from "@rstest/core";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import type { PropsWithChildren } from "react";
 
 const mocks = rs.hoisted(() => ({
@@ -218,4 +218,34 @@ describe("ArtifactFileDetail malformed write-file URLs", () => {
       expect(() => renderDetail(filepath)).not.toThrow();
     },
   );
+});
+
+describe("ArtifactFileDetail full screen", () => {
+  function artifactRoot(container: HTMLElement) {
+    const root = container.querySelector("[data-fullscreen]");
+    if (!(root instanceof HTMLElement)) {
+      throw new Error("artifact root not rendered");
+    }
+    return root;
+  }
+
+  it("expands to cover the window and returns with the button or Escape", () => {
+    mocks.artifactContent.content = "# Notes\n";
+    mocks.artifactContent.sha256 = "a".repeat(64);
+    const view = renderDetail("/mnt/user-data/outputs/notes.md");
+    const root = artifactRoot(view.container);
+    expect(root.dataset.fullscreen).toBe("false");
+
+    fireEvent.click(view.getByRole("button", { name: "Full screen" }));
+    expect(root.dataset.fullscreen).toBe("true");
+    expect(root.className).toContain("fixed");
+    expect(root.className).toContain("inset-0");
+
+    fireEvent.click(view.getByRole("button", { name: "Exit full screen" }));
+    expect(root.dataset.fullscreen).toBe("false");
+
+    fireEvent.click(view.getByRole("button", { name: "Full screen" }));
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(root.dataset.fullscreen).toBe("false");
+  });
 });

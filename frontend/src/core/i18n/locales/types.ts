@@ -309,6 +309,8 @@ export interface Translations {
     renameFailed: string;
     share: string;
     openInNewWindow: string;
+    fullScreen: string;
+    exitFullScreen: string;
     close: string;
     more: string;
     search: string;

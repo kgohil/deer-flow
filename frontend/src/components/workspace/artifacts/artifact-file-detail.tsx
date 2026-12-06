@@ -4,6 +4,8 @@ import {
   CopyIcon,
   EyeIcon,
   LoaderIcon,
+  Maximize2Icon,
+  Minimize2Icon,
   PackageIcon,
   PencilIcon,
   PencilOffIcon,
@@ -462,8 +464,28 @@ export function ArtifactFileDetail({
       setIsInstalling(false);
     }
   }, [threadId, filepath, isInstalling, t]);
+  // Full screen covers the window with a fixed layer instead of the browser
+  // Fullscreen API, so portaled menus and dialogs stay visible above it.
+  const [fullscreen, setFullscreen] = useState(false);
+  useEffect(() => {
+    if (!fullscreen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented) {
+        setFullscreen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [fullscreen]);
   return (
-    <Artifact className={cn("@container/artifact", className)}>
+    <Artifact
+      data-fullscreen={fullscreen}
+      className={cn(
+        "@container/artifact",
+        className,
+        fullscreen && "fixed inset-0 z-50 rounded-none border-0",
+      )}
+    >
       <ArtifactHeader className="shrink-0 flex-wrap gap-x-2 gap-y-1 px-2 @lg/artifact:grid @lg/artifact:grid-cols-[minmax(0,1fr)_auto_auto]">
         <div className="flex min-w-0 basis-full items-center gap-1">
           <FileTypeIcon filename={filepath} compact />
@@ -677,6 +699,14 @@ export function ArtifactFileDetail({
                 compact
               />
             )}
+            <ArtifactAction
+              icon={fullscreen ? Minimize2Icon : Maximize2Icon}
+              label={fullscreen ? t.common.exitFullScreen : t.common.fullScreen}
+              tooltip={
+                fullscreen ? t.common.exitFullScreen : t.common.fullScreen
+              }
+              onClick={() => setFullscreen((value) => !value)}
+            />
             <ArtifactAction
               icon={XIcon}
               label={t.common.close}

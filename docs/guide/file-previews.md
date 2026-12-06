@@ -7,6 +7,8 @@ Failed uploads retain per-file error details; session-state messages remain loca
 Retry a failed file or remove it before sending again; successful uploads and the
 message draft are retained. File cards share format icons and preserve extensions
 in long filenames. Sent attachments open in the right-hand artifact panel.
+Choose **Full screen** in the panel header to let the file fill the window;
+choose **Exit full screen** or press Escape to return to the panel.
 Single-file downloads show preparation and retry feedback while preventing duplicate
 requests. Unsupported formats offer the original file for download.
 Public Showcase files keep their standalone viewer and download controls available
