@@ -42,7 +42,7 @@ function ModelDetails({ model }: { model: Model }) {
   return (
     <span className="flex min-w-0 flex-1 flex-col text-left">
       <span className="truncate text-xs">{model.display_name}</span>
-      <span className="text-muted-foreground truncate text-[10px] leading-4">
+      <span className="text-muted-foreground text-2xs truncate leading-4">
         {model.model}
       </span>
     </span>
@@ -273,7 +273,7 @@ export function ModelPickerContent({
                     size="icon"
                     className={cn(
                       "size-8 shrink-0 rounded-l-none",
-                      isFavorite && "text-amber-500",
+                      isFavorite && "text-warning",
                     )}
                     aria-label={t.modelPicker.favoriteModel(
                       model.display_name,

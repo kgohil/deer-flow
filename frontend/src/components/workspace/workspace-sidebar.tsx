@@ -32,7 +32,12 @@ export function WorkspaceSidebar({
   useThreadActivity();
   return (
     <ThreadDeleteDialogProvider>
-      <WorkspaceSidebarFrame variant="sidebar" collapsible="icon" {...props}>
+      <WorkspaceSidebarFrame
+        variant="sidebar"
+        collapsible="icon"
+        className="group-data-[side=left]:border-r-0 group-data-[side=right]:border-l-0"
+        {...props}
+      >
         <WorkspaceSidebarContents />
       </WorkspaceSidebarFrame>
     </ThreadDeleteDialogProvider>

@@ -66,7 +66,7 @@ export function ThreadBackgroundTasks({ threadId }: { threadId: string }) {
           <ListChecksIcon />
           <span className="hidden lg:inline">{t.backgroundTasks.label}</span>
           {activeTasks.length > 0 && (
-            <span className="bg-primary text-primary-foreground grid size-4 place-items-center rounded-full text-[10px] font-semibold">
+            <span className="bg-primary text-primary-foreground text-2xs grid size-4 place-items-center rounded-full font-semibold">
               {activeTasks.length > 9 ? "9+" : activeTasks.length}
             </span>
           )}
@@ -211,7 +211,7 @@ function BackgroundTaskCard({
           <p className="truncate text-sm font-medium" title={task.task_name}>
             {task.task_name}
           </p>
-          <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+          <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
             <span className="flex items-center gap-1">
               <Clock3Icon className="size-3" />
               {t.backgroundTasks.created(formatTimeAgo(task.created_at))}
@@ -230,7 +230,7 @@ function BackgroundTaskCard({
       </div>
 
       {task.tracking_degraded && (
-        <p className="mt-2 flex items-center gap-1.5 text-xs text-amber-700 dark:text-amber-300">
+        <p className="text-warning mt-2 flex items-center gap-1.5 text-xs">
           <TriangleAlertIcon className="size-3.5 shrink-0" />
           {t.backgroundTasks.trackingDegraded}
         </p>
@@ -342,7 +342,7 @@ function BackgroundTaskDetails({
   return (
     <div className="border-border mt-3 space-y-3 border-t pt-3">
       {task.last_cancel_error && (
-        <div className="flex gap-2 rounded-md bg-amber-500/10 px-2 py-2 text-xs text-amber-700 dark:text-amber-300">
+        <div className="bg-warning/10 text-warning flex gap-2 rounded-md px-2 py-2 text-xs">
           <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" />
           <div className="min-w-0">
             <p className="font-medium">
@@ -355,7 +355,7 @@ function BackgroundTaskDetails({
         </div>
       )}
       {task.notification_error && (
-        <div className="flex gap-2 rounded-md bg-amber-500/10 px-2 py-2 text-xs text-amber-700 dark:text-amber-300">
+        <div className="bg-warning/10 text-warning flex gap-2 rounded-md px-2 py-2 text-xs">
           <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" />
           <div className="min-w-0">
             <p className="font-medium">
@@ -387,7 +387,7 @@ function BackgroundTaskDetails({
             label={t.backgroundTasks.inputRequired}
             value={task.input_required}
           />
-          <p className="text-muted-foreground mt-1 text-[11px]">
+          <p className="text-muted-foreground mt-1 text-xs">
             {t.backgroundTasks.inputUnavailable}
           </p>
         </div>
@@ -402,7 +402,7 @@ function TaskDetailField({ label, value }: { label: string; value: unknown }) {
 
   return (
     <div>
-      <p className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+      <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
         {label}
       </p>
       <pre className="bg-muted/60 mt-1 max-h-48 overflow-auto rounded-md px-2 py-1.5 font-sans text-xs break-words whitespace-pre-wrap">
@@ -443,28 +443,28 @@ function taskStatusPresentation(
       return {
         Icon: Clock3Icon,
         label: labels.submitted,
-        className: "text-blue-700 dark:text-blue-300",
+        className: "text-brand",
         spinning: false,
       };
     case "working":
       return {
         Icon: LoaderCircleIcon,
         label: labels.working,
-        className: "text-blue-700 dark:text-blue-300",
+        className: "text-brand",
         spinning: true,
       };
     case "input_required":
       return {
         Icon: MessageCircleQuestionIcon,
         label: labels.inputRequired,
-        className: "text-amber-700 dark:text-amber-300",
+        className: "text-warning",
         spinning: false,
       };
     case "completed":
       return {
         Icon: CircleCheckIcon,
         label: labels.completed,
-        className: "text-emerald-700 dark:text-emerald-300",
+        className: "text-success",
         spinning: false,
       };
     case "failed":

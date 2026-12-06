@@ -84,9 +84,9 @@ import { TaskOutcomeNotice } from "./task-outcome-notice";
 
 const BADGE_TONE: Record<string, string> = {
   neutral: "bg-muted text-muted-foreground",
-  ok: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  info: "bg-sky-500/10 text-sky-700 dark:text-sky-400",
-  warn: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+  ok: "bg-success/10 text-success",
+  info: "bg-info/10 text-info",
+  warn: "bg-warning/15 text-warning",
   danger: "bg-destructive/10 text-destructive",
 };
 
@@ -543,7 +543,7 @@ export function TaskDetail({
         <p data-testid="scheduled-task-stops-when">
           {stops.primary}
           {stops.reached && (
-            <span className="ml-1.5 font-medium text-sky-700 dark:text-sky-400">
+            <span className="text-info ml-1.5 font-medium">
               ✓ {stops.reached}
             </span>
           )}

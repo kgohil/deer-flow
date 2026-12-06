@@ -60,9 +60,7 @@ export function MessageReasoning({
         ) : (
           <span>{t.runDuration.reasoning}</span>
         )}
-        {tokenLabel && (
-          <span className="font-mono text-[11px]">{tokenLabel}</span>
-        )}
+        {tokenLabel && <span className="font-mono text-xs">{tokenLabel}</span>}
         <ChevronRightIcon className="size-4 transition-transform group-data-[state=open]/reasoning:rotate-90" />
       </ReasoningTrigger>
       <SafeReasoningContent>{children}</SafeReasoningContent>

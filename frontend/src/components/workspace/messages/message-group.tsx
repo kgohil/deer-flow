@@ -392,7 +392,10 @@ function MessageGroupComponent({
 
   const processingPanel = (
     <ChainOfThought
-      className={cn("w-full gap-2 rounded-lg border p-0.5", className)}
+      className={cn(
+        "border-border/60 bg-muted/50 w-full gap-2 rounded-lg border p-0.5",
+        className,
+      )}
       open={true}
     >
       {collapsibleAboveLastToolCallSteps.length > 0 && (
@@ -662,7 +665,7 @@ function DebugStepLabel({
     <div className="flex items-center justify-between gap-3">
       <div className="min-w-0 flex-1">{label}</div>
       {token ? (
-        <div className="text-muted-foreground shrink-0 font-mono text-[11px]">
+        <div className="text-muted-foreground shrink-0 font-mono text-xs">
           {token}
         </div>
       ) : null}
@@ -910,7 +913,7 @@ function ToolCall({
               decoding="async"
             />
             {browserView?.url && (
-              <div className="text-muted-foreground bg-muted/40 truncate px-2 py-1 text-left text-[11px]">
+              <div className="text-muted-foreground bg-muted/40 truncate px-2 py-1 text-left text-xs">
                 {browserView.url}
               </div>
             )}
@@ -1218,7 +1221,7 @@ function ToolCall({
         key={id}
         label={resolveLabel(scheduleToolLabel(name, args, result, t, failed))}
         icon={stop ? CalendarX2Icon : CalendarClockIcon}
-        className={stop ? "text-sky-700 dark:text-sky-400" : undefined}
+        className={stop ? "text-info" : undefined}
         data-testid={stop ? "scheduled-stop-step" : undefined}
       >
         {showDetails && (

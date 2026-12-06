@@ -23,7 +23,7 @@ function TokenUsageSummary({
   return (
     <div
       className={cn(
-        "text-muted-foreground border-border/60 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-2 text-[11px]",
+        "text-muted-foreground border-border/60 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-2 text-xs",
         className,
       )}
     >
@@ -120,7 +120,7 @@ export function MessageTokenUsageDebugList({
                   {step.secondaryLabels.map((label, index) => (
                     <Badge
                       key={`${step.id}-${index}-${label}`}
-                      className="px-1.5 py-0 text-[10px] font-normal"
+                      className="text-2xs px-1.5 py-0 font-normal"
                       variant="secondary"
                     >
                       {label}
@@ -129,11 +129,11 @@ export function MessageTokenUsageDebugList({
                 </div>
               )}
               {step.sharedAttribution && (
-                <div className="text-muted-foreground text-[11px]">
+                <div className="text-muted-foreground text-xs">
                   {t.tokenUsage.sharedAttribution}
                 </div>
               )}
-              <div className="text-muted-foreground text-[11px]">
+              <div className="text-muted-foreground text-xs">
                 {step.usage ? (
                   <>
                     {t.tokenUsage.input}:{" "}

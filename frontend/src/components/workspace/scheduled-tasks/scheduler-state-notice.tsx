@@ -38,10 +38,10 @@ export function SchedulerStateNotice({
   }
   return (
     <Alert
-      className="border-amber-500/50 bg-amber-500/10"
+      className="border-warning/50 bg-warning/10"
       data-testid="scheduler-off-notice"
     >
-      <CirclePause className="text-amber-600 dark:text-amber-400" />
+      <CirclePause className="text-warning" />
       <AlertTitle>{st.page.schedulerOffTitle}</AlertTitle>
       <AlertDescription>{st.page.schedulerOffBody}</AlertDescription>
     </Alert>

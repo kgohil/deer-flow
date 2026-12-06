@@ -133,8 +133,8 @@ function WorkspaceChangeFile({
                 <span>{statusLabel(file.status, t)}</span>
                 {(file.additions > 0 || file.deletions > 0) && (
                   <span>
-                    <span className="text-emerald-500">+{file.additions}</span>{" "}
-                    <span className="text-red-500">-{file.deletions}</span>
+                    <span className="text-success">+{file.additions}</span>{" "}
+                    <span className="text-destructive">-{file.deletions}</span>
                   </span>
                 )}
               </div>
@@ -188,12 +188,12 @@ function WorkspaceDiff({ diff }: { diff: string }) {
 function StatusIcon({ status }: { status: WorkspaceChangeStatus }) {
   const className = "mt-0.5 size-4 shrink-0";
   if (status === "created") {
-    return <FilePlusIcon className={cn(className, "text-emerald-500")} />;
+    return <FilePlusIcon className={cn(className, "text-success")} />;
   }
   if (status === "deleted") {
-    return <FileMinusIcon className={cn(className, "text-red-500")} />;
+    return <FileMinusIcon className={cn(className, "text-destructive")} />;
   }
-  return <FilePenLineIcon className={cn(className, "text-sky-500")} />;
+  return <FilePenLineIcon className={cn(className, "text-info")} />;
 }
 
 function statusLabel(
@@ -234,13 +234,13 @@ function unavailableLabel(
 function diffLineClassName(line: string) {
   const lineClass = getWorkspaceChangeLineClass(line);
   if (lineClass === "addition") {
-    return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+    return "bg-success/10 text-success";
   }
   if (lineClass === "deletion") {
-    return "bg-red-500/10 text-red-700 dark:text-red-300";
+    return "bg-destructive/10 text-destructive";
   }
   if (lineClass === "hunk") {
-    return "bg-sky-500/10 text-sky-700 dark:text-sky-300";
+    return "bg-info/10 text-info";
   }
   if (lineClass === "meta") {
     return "text-muted-foreground";

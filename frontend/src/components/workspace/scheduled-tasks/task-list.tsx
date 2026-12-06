@@ -116,9 +116,9 @@ export function taskListStatusLine(
 
 export const TONE_CLASS: Record<TaskLineTone, string> = {
   neutral: "text-muted-foreground",
-  ok: "text-emerald-700 dark:text-emerald-400",
-  info: "text-sky-700 dark:text-sky-400",
-  warn: "text-amber-700 dark:text-amber-400",
+  ok: "text-success",
+  info: "text-info",
+  warn: "text-warning",
   danger: "text-destructive",
 };
 

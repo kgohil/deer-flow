@@ -86,7 +86,7 @@ export function InputAttachment({
               filename={attachmentLabel}
               className="text-xs font-medium"
             />
-            <span className="text-muted-foreground block text-[10px]">
+            <span className="text-muted-foreground text-2xs block">
               {getFileExtensionDisplayName(filename)}
               {data.file && ` · ${formatUploadSize(data.file.size)}`}
             </span>
@@ -94,7 +94,7 @@ export function InputAttachment({
               <span
                 role="status"
                 className={cn(
-                  "flex items-center gap-1 text-[10px]",
+                  "text-2xs flex items-center gap-1",
                   status === "failed"
                     ? "text-destructive"
                     : "text-muted-foreground",

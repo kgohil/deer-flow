@@ -1891,7 +1891,7 @@ export function MessageList({
       {selectionToolbar && sidecar && (
         <div
           className={cn(
-            "bg-popover text-popover-foreground border-border fixed z-50 flex -translate-x-1/2 items-center gap-1 rounded-full border p-1 shadow-lg",
+            "bg-popover text-popover-foreground border-border shadow-toolbar fixed z-50 flex -translate-x-1/2 items-center gap-1 rounded-full border p-1",
             selectionToolbar.placement === "bottom"
               ? "translate-y-0"
               : "-translate-y-full",

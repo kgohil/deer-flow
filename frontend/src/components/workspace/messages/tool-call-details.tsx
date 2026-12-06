@@ -41,7 +41,10 @@ export function ToolCallDetails({
         {t.toolCalls.details}
       </Button>
       {open && (
-        <div id={panelId} className="space-y-3 rounded-md border p-3">
+        <div
+          id={panelId}
+          className="border-border/60 bg-muted/40 space-y-3 rounded-lg border p-3"
+        >
           <Payload label={t.toolCalls.toolName} value={name} />
           <Payload label={t.toolCalls.callId} value={callId ?? "—"} />
           <Payload label={t.toolCalls.input} value={args} />
@@ -107,7 +110,7 @@ function Payload({ label, value }: { label: string; value: unknown }) {
           {t.clipboard.copyToClipboard}
         </Button>
       </div>
-      <pre className="bg-muted max-h-64 overflow-auto rounded p-2 text-xs break-all whitespace-pre-wrap">
+      <pre className="bg-background/60 max-h-64 overflow-auto rounded-md p-2 text-xs break-all whitespace-pre-wrap">
         {visibleText}
       </pre>
       {preview.text === "" && (

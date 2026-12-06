@@ -173,12 +173,12 @@ export function renderReferenceEditor(root: HTMLElement, text: string) {
     token.className =
       "inline-flex items-baseline gap-1 align-baseline font-medium select-all " +
       (ref.kind === "skill"
-        ? "text-blue-600 dark:text-blue-400"
+        ? "text-brand"
         : ref.kind === "file"
           ? "text-rose-600 dark:text-rose-400"
           : ref.kind === "extension"
             ? "text-teal-600 dark:text-teal-400"
-            : "text-violet-600 dark:text-violet-400");
+            : "text-purple");
     const icon = document.createElement("span");
     icon.setAttribute("aria-hidden", "true");
     icon.textContent =

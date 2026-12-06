@@ -22,8 +22,8 @@ import { fill, taskChatPath } from "./shared";
 type Tone = "info" | "warn" | "neutral" | "danger";
 
 const TONE: Record<Tone, string> = {
-  info: "border-sky-500/40 bg-sky-500/5 [&_svg.notice-icon]:text-sky-600",
-  warn: "border-amber-500/50 bg-amber-500/10 [&_svg.notice-icon]:text-amber-600",
+  info: "border-info/40 bg-info/5 [&_svg.notice-icon]:text-info",
+  warn: "border-warning/50 bg-warning/10 [&_svg.notice-icon]:text-warning",
   neutral:
     "border-border bg-muted/40 [&_svg.notice-icon]:text-muted-foreground",
   danger:

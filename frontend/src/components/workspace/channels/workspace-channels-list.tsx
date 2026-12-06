@@ -130,7 +130,7 @@ export function WorkspaceChannelsList() {
                 {isConnected ? (
                   <ChannelScheduledUpdates
                     provider={provider}
-                    className="pb-0.5 pl-7 text-[11px] leading-snug [&_svg]:hidden"
+                    className="pb-0.5 pl-7 text-xs leading-snug [&_svg]:hidden"
                   />
                 ) : null}
               </div>

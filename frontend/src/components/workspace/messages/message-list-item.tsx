@@ -235,7 +235,7 @@ export function MessageListItem({
       <MessageContent
         className={
           isHuman
-            ? "group-[.is-user]:bg-brand/10 dark:group-[.is-user]:bg-brand/20 w-fit"
+            ? "group-[.is-user]:bg-muted w-fit group-[.is-user]:rounded-xl group-[.is-user]:py-2"
             : "w-full"
         }
         message={message}
@@ -783,11 +783,11 @@ function RichFileCard({
         <div className="flex items-center justify-between gap-2">
           <Badge
             variant="secondary"
-            className="rounded px-1.5 py-0.5 text-[10px] font-normal"
+            className="text-2xs rounded px-1.5 py-0.5 font-normal"
           >
             {getFileTypeLabel(file.filename)}
           </Badge>
-          <span className="text-muted-foreground text-[10px]">
+          <span className="text-muted-foreground text-2xs">
             {t.uploads.uploading}
           </span>
         </div>

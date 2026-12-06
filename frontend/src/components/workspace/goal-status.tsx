@@ -47,7 +47,7 @@ const STOP_ICONS: Record<GoalStopKey, LucideIcon> = {
 };
 
 const CHIP_TONES: Record<GoalBarChip | "paused", string> = {
-  stopped: "border-amber-500/40 text-amber-700 dark:text-amber-400",
+  stopped: "border-warning/40 text-warning",
   waitingForYou: "border-primary/40 text-primary",
   waiting: "text-muted-foreground",
   unchecked: "text-muted-foreground",
@@ -145,7 +145,7 @@ export function GoalStatus({
           aria-hidden
           className={cn(
             "flex shrink-0 motion-safe:transition-colors motion-safe:duration-300",
-            met ? "text-emerald-600 dark:text-emerald-400" : "text-primary",
+            met ? "text-success" : "text-primary",
           )}
         >
           {met ? (
@@ -160,9 +160,7 @@ export function GoalStatus({
           <span
             className={cn(
               "mr-2 motion-safe:transition-colors motion-safe:duration-300",
-              met
-                ? "font-medium text-emerald-700 dark:text-emerald-400"
-                : "text-muted-foreground",
+              met ? "text-success font-medium" : "text-muted-foreground",
             )}
           >
             {copy.label}
@@ -193,7 +191,7 @@ export function GoalStatus({
         {chipStyle && (
           <span
             className={cn(
-              "flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-px text-[11px]",
+              "flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-px text-xs",
               chipStyle.tone,
             )}
             data-testid="goal-status-chip"
@@ -212,7 +210,7 @@ export function GoalStatus({
             <span
               tabIndex={0}
               aria-describedby={assumptionId}
-              className="text-muted-foreground shrink-0 rounded-full border px-1.5 py-px text-[11px]"
+              className="text-muted-foreground shrink-0 rounded-full border px-1.5 py-px text-xs"
               data-testid="goal-status-assumption"
             >
               {t.scheduledTasks.goal.assumptionBadge}

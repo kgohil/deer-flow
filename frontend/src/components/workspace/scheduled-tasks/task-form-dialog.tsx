@@ -668,7 +668,7 @@ function TaskForm({
         {showFrequentWarning && (
           <p
             role="note"
-            className="flex items-center gap-1.5 text-sm text-amber-700 dark:text-amber-400"
+            className="text-warning flex items-center gap-1.5 text-sm"
           >
             <TriangleAlert className="size-4 shrink-0" aria-hidden />
             {st.form.frequentNeedsCap}
@@ -755,8 +755,8 @@ function TaskForm({
                     onChange={(event) => set("chatId", event.target.value)}
                   />
                 </Field>
-                <Alert className="border-amber-500/50 bg-amber-500/10">
-                  <TriangleAlert className="text-amber-600 dark:text-amber-400" />
+                <Alert className="border-warning/50 bg-warning/10">
+                  <TriangleAlert className="text-warning" />
                   <AlertTitle>{st.form.reuseNoticeTitle}</AlertTitle>
                   <AlertDescription>
                     {st.form.reuseNoticeDescription}

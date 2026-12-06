@@ -144,7 +144,7 @@ export function useArtifactSelection(options: {
               role="toolbar"
               aria-label={t.sidecar.reference}
               data-testid="artifact-selection-toolbar"
-              className="bg-popover text-popover-foreground fixed z-50 flex max-w-[calc(100vw-16px)] flex-wrap gap-1 rounded-lg border p-1 shadow-lg"
+              className="bg-popover text-popover-foreground shadow-toolbar fixed z-50 flex max-w-[calc(100vw-16px)] flex-wrap gap-1 rounded-lg border p-1"
               style={{
                 left: Math.max(
                   8,

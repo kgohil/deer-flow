@@ -55,10 +55,10 @@ export function SkillDiagnostics({ userId }: { userId: string }) {
       {failures.length > 0 && (
         <section
           aria-label={text.diagnosticsTitle}
-          className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-4"
+          className="border-warning/40 bg-warning/5 rounded-lg border p-4"
         >
           <h3 className="flex items-center gap-2 text-sm font-semibold">
-            <AlertTriangleIcon className="size-4 text-amber-600" />
+            <AlertTriangleIcon className="text-warning size-4" />
             {text.diagnosticsTitle}
           </h3>
           <ul className="mt-3 space-y-3">

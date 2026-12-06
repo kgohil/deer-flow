@@ -194,6 +194,21 @@ describe("Vexton design tokens in globals.css", () => {
     expect(light["--elevation-selected"]).toBe("0 0 0 1px var(--brand)");
   });
 
+  test("the sidebar sits on the page background in both modes", () => {
+    expect(light["--sidebar"]).toBe("var(--background)");
+    expect(dark["--sidebar"]).toBe("var(--background)");
+  });
+
+  test("active nav rows are a card chip with a hairline", () => {
+    const rule =
+      /\[data-sidebar="menu-button"\]\[data-active="true"\]\s*\{([^}]*)\}/.exec(
+        css,
+      )?.[1] ?? "";
+    expect(rule).toContain("background-color: var(--card)");
+    expect(rule).toContain("inset 0 0 0 1px var(--border)");
+    expect(rule).toContain("font-weight: 600");
+  });
+
   test("dark mode keeps the regular text weight", () => {
     expect(/\.dark\s*\{[^}]*font-weight/.test(css)).toBe(false);
   });

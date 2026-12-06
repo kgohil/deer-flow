@@ -3002,7 +3002,7 @@ export function InputBox({
         <div className="absolute right-0 bottom-full left-0 z-40 mb-2 px-1">
           <div
             aria-label="Command suggestions"
-            className="bg-popover/95 text-popover-foreground border-border max-h-72 overflow-y-auto rounded-xl border p-1 shadow-lg backdrop-blur-sm"
+            className="bg-popover/95 text-popover-foreground border-border shadow-floating max-h-72 overflow-y-auto rounded-xl border p-1 backdrop-blur-sm"
             role="listbox"
           >
             {commandSuggestions.map((suggestion, index) => {
@@ -3042,9 +3042,11 @@ export function InputBox({
       )}
       <PromptInput
         className={cn(
-          "bg-background/85 relative z-10 rounded-2xl backdrop-blur-sm transition-all duration-300 ease-out *:data-[slot='input-group']:rounded-2xl",
+          "relative z-10 rounded-[1rem] transition-all duration-300 ease-out",
+          // Vexton composer: a muted-on-card well with a soft hairline.
+          "*:data-[slot='input-group']:border-border/60! *:data-[slot='input-group']:rounded-[1rem] *:data-[slot='input-group']:bg-[color-mix(in_oklch,var(--muted)_40%,var(--card))]! *:data-[slot='input-group']:shadow-xs focus-within:*:data-[slot='input-group']:shadow-sm",
           polishingInput &&
-            "shadow-primary/10 ring-primary/25 shadow-lg ring-1",
+            "shadow-primary/10 ring-primary/25 shadow-floating ring-1",
           className,
         )}
         disabled={composerLocked}
@@ -3056,7 +3058,7 @@ export function InputBox({
         {polishingInput && (
           <div
             aria-hidden="true"
-            className="border-primary/30 bg-primary/5 pointer-events-auto absolute inset-0 z-20 animate-pulse cursor-wait rounded-2xl border opacity-80"
+            className="border-primary/30 bg-primary/5 pointer-events-auto absolute inset-0 z-20 animate-pulse cursor-wait rounded-[1rem] border opacity-80"
           />
         )}
         {extraHeader && (

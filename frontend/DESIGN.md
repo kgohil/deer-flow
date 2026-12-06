@@ -39,19 +39,24 @@ mapped by role, not by name.
   it is `#1e293b` (equal to `--accent`), because the mix is invisible on dark
   cards. `--secondary-foreground` = `--foreground`, because DeerFlow uses it for
   secondary buttons and input fills.
-- **`--muted` is a tinted fill, not Vexton's value.** Vexton's muted equals the
-  page background, so `bg-muted` chips, code blocks and tool output would lose
-  their fill. In light mode it is `#eeeef6`; in dark mode it
-  is `#1a2436`, a little quieter than `--secondary`. The light fills are plain
+- **`--muted` is Vexton's recessed well.** It is `#f8fafc` in light mode and
+  `#020817` in dark mode: a fill that sits just below the card it is placed on
+  (user bubbles, tool and step cards, code wells). Content areas sit on
+  `--card`, so the well reads against the card, not the page. The dark fill
+  keeps at least 1.12:1 against `--card`, and `--foreground` and
+  `--muted-foreground` stay at 4.5:1 or more on it. The light fills are plain
   hex because an `oklch` `color-mix` of two near-grey colors can lose its hue
-  and render pink. Both dark fills keep at
-  least 1.12:1 against `--background` and `--card`, and `--foreground` and
-  `--muted-foreground` stay at 4.5:1 or more on them.
-- **Sidebar tokens alias the main set**: `--sidebar` = `--card`, and the other
+  and render pink.
+- **Status colors are tokens**: `--success`, `--warning`, `--info`,
+  `--purple`, `--destructive`, each with a `-foreground`, plus `--highlight`
+  (amber) and the switch tokens. Use `text-success`, `bg-warning/10`,
+  `border-destructive/30`, never `emerald-*`, `amber-*` or `red-*`.
+- **The sidebar sits on the page**: `--sidebar` = `--background`; the other
   `--sidebar-*` tokens (foreground, primary, primary-foreground, accent,
   accent-foreground, border, ring) point at their unprefixed token.
-- `tests/unit/styles/design-tokens.test.ts` pins the brand values and checks
-  WCAG AA (4.5:1) for the main text/surface pairs in both modes.
+- `tests/unit/styles/design-tokens.test.ts` pins every value to the Vexton
+  source and checks WCAG AA (4.5:1) for the main text/surface pairs in both
+  modes.
 
 | Token                  | Light                 | Dark                  | Use                                         |
 | ---------------------- | --------------------- | --------------------- | ------------------------------------------- |
@@ -62,7 +67,7 @@ mapped by role, not by name.
 | `--brand`              | `#1d4ed8`             | `#60a5fa`             | Blue brand tints and accents                |
 | `--primary-foreground` | `#ffffff`             | `#020617`             | Text on primary                             |
 | `--secondary`          | `#eaeaf3`             | `#1e293b`             | Secondary buttons, input fills              |
-| `--muted`              | `#eeeef6`             | `#1a2436`             | Muted fills, code chips                     |
+| `--muted`              | `#f8fafc`             | `#020817`             | Recessed wells: bubbles, tool cards, code   |
 | `--muted-foreground`   | `#475569`             | `#94a3b8`             | Secondary text, captions                    |
 | `--accent`             | `#ddddea`             | `#1e293b`             | Hover and active rows                       |
 | `--border` / `--input` | `#e3ebf6` / `#8491a3` | `#2b303d` / `#64748b` | Hairlines, field borders                    |
@@ -76,8 +81,9 @@ Rules:
   that exist today are listed under **Known exceptions**.
 - Tints are `color-mix(in oklch, var(--token) N%, transparent)` or Tailwind
   opacity modifiers (`bg-secondary/60`), so they follow the theme.
-- The user's chat message bubble is a brand tint: `bg-brand/10` in light mode
-  and `bg-brand/20` in dark mode, set in `message-list-item.tsx`.
+- The user's chat message bubble is a muted well: `bg-muted rounded-xl px-4
+py-2`, no border, set in `message-list-item.tsx`. Tool and step cards are
+  `rounded-lg border-border/60 bg-muted/40` (`/50` for the step group).
 - Theme switching is `next-themes` with `attribute="class"` and system default.
   Every new color must work in both modes; check both before shipping.
 
@@ -101,21 +107,35 @@ Rules:
   text.
 - **Mono** (`JetBrains Mono` via `--font-mono` / `font-mono`): numbered section
   eyebrows, code, filesystem paths, IDs, and token counts.
-- Dark mode sets `font-weight: 300` on `.dark` to offset light-on-dark bloom.
-  Don't fight it with per-component weights.
+- Dark mode keeps the regular weight, as in Vexton.
+- Vexton's type utilities exist for labels and display text: `type-display`,
+  `type-body`, `type-micro` (13px labels), `type-eyebrow`, and `text-2xs`
+  (10px). Use them instead of arbitrary `text-[10px]`/`text-[11px]`.
 - Sizes are Tailwind's scale. UI text is `text-sm` (14px); body and reading text
   is `text-base` (16px); don't set body copy smaller than 14px.
 
 ## Shape, spacing, elevation
 
-- **Radius**: `--radius` is 12px (`0.75rem`). `rounded-md` (10px) for controls,
-  `rounded-lg` (12px) for cards and panels, `rounded-xl`+ only for large containers. Keep
-  radii consistent within one component.
+- **Radius**: `--radius` is 12px (`0.75rem`) and the scale is proportional, as
+  in Vexton: `sm` 0.6x, `md` 0.8x (~10px) for controls, `lg` (12px) for cards,
+  `xl` 1.4x (~17px) for bubbles, `2xl` 1.8x (~22px) for the main panel. The
+  composer is `rounded-[1rem]`. Keep radii consistent within one component.
 - **Spacing**: Tailwind's 4px scale. Page gutters are `px-4` on mobile.
 - **Width**: `.container-md` steps 40/48/64/80rem; workspace panes use
   `--container-width-{xs,sm,md,lg}`.
-- **Elevation**: borders before shadows. `shadow-xs` on outline buttons,
-  `shadow-lg` only on overlays (sheets, dialogs, menus).
+- **Elevation**: borders carry elevation; shadows are for hover and for things
+  that float. In-flow cards rest without a shadow. Floating surfaces (menus,
+  popovers, pickers) use `shadow-floating`, floating bars `shadow-toolbar`,
+  wells `shadow-inset-surface`, selection `shadow-selected`; not `shadow-lg`.
+- **App frame**: the sidebar (17.5rem) sits on `--background` with no divider.
+  The main panel is a card that floats beside it: `bg-card`, `md:border`,
+  `md:rounded-2xl`, inset by `md:my-2 md:mr-2` (`workspace-content.tsx`).
+  Page containers fill the panel (`h-full`), not the viewport. Title rows sit
+  on the panel with a `border-b` hairline.
+- **Nav rows**: 36px rows, 12px gap, 20px icons, `rounded-lg`; the active row
+  is a card chip with a hairline and semibold text. These rules live in
+  `globals.css` and target the sidebar primitive's data attributes, so the
+  generated `components/ui/sidebar.tsx` stays untouched.
 
 ## Components
 
@@ -179,6 +199,22 @@ Build from `src/components/ui/` (shadcn on Radix) before writing new primitives:
 - Use the typographic ellipsis (`…`) in placeholders and loading text.
 
 ## Known exceptions
+
+Raw palette colors that stay on purpose, because a theme token would change
+what they show:
+
+- The WeChat QR box (`channels/wechat-qr-login.tsx`) is white in both themes
+  so the code scans; everything drawn inside it keeps fixed neutrals.
+- Theme preview swatches (`settings/appearance-settings-page.tsx`) always show
+  their own mode.
+- The remote-browser canvas (`browser-view/browser-view-panel.tsx`) is a fixed
+  dark backdrop with a white loading scrim.
+- Third-party marks: the WeChat provider tile
+  (`channels/channel-runtime-config-dialog.tsx`) and the white plugin-logo
+  backdrop (`capabilities/plugin-icon.tsx`).
+- Mention chip categories (`mentions/inline-references.ts`): files stay rose
+  and extensions teal, because `destructive` and `success` would read as
+  status.
 
 File-format identity tiles in `workspace/file-type-icon.tsx` use four paired
 light/dark tints in `styles/globals.css`: green for spreadsheets, blue for Word,

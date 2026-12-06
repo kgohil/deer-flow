@@ -87,7 +87,7 @@ export function ThreadScheduledTasksButton({ threadId }: { threadId: string }) {
         <CalendarClock aria-hidden />
         <span className="hidden sm:inline">{t.sidebar.scheduledTasks}</span>
         <span
-          className="bg-primary text-primary-foreground grid size-4 place-items-center rounded-full text-[10px] font-semibold"
+          className="bg-primary text-primary-foreground text-2xs grid size-4 place-items-center rounded-full font-semibold"
           aria-hidden
         >
           {target.count > 9 ? "9+" : target.count}

@@ -89,7 +89,7 @@ export function ThreadSubagentBatches({ threadId }: { threadId: string }) {
           <Layers3Icon />
           <span className="hidden xl:inline">{t.subagentBatches.label}</span>
           {activeCount > 0 && (
-            <span className="bg-primary text-primary-foreground grid size-4 place-items-center rounded-full text-[10px] font-semibold">
+            <span className="bg-primary text-primary-foreground text-2xs grid size-4 place-items-center rounded-full font-semibold">
               {activeCount > 9 ? "9+" : activeCount}
             </span>
           )}
@@ -198,7 +198,7 @@ function BatchCard({
         <Badge variant="outline">{labels[batch.status]}</Badge>
       </div>
       <Progress className="mt-3 h-1.5" value={subagentBatchProgress(batch)} />
-      <div className="text-muted-foreground mt-1.5 flex flex-wrap gap-x-3 text-[11px]">
+      <div className="text-muted-foreground mt-1.5 flex flex-wrap gap-x-3 text-xs">
         <span>{t.subagentBatches.progress(completed, batch.total_items)}</span>
         <span>
           {batch.counts.running} {labels.running.toLowerCase()}

@@ -76,13 +76,13 @@ function runIcon(
   if (isActiveRun(run)) {
     return run.status === "queued"
       ? { icon: Clock, className: "text-muted-foreground" }
-      : { icon: LoaderCircle, className: "animate-spin text-sky-600" };
+      : { icon: LoaderCircle, className: "animate-spin text-info" };
   }
   if (requestedScheduleStop(run)) {
-    return { icon: CirclePause, className: "text-sky-600" };
+    return { icon: CirclePause, className: "text-info" };
   }
   if (goal?.kind === "unmet") {
-    return { icon: TriangleAlert, className: "text-amber-600" };
+    return { icon: TriangleAlert, className: "text-warning" };
   }
   if (goal?.kind === "unchecked") {
     return { icon: CircleHelp, className: "text-muted-foreground" };
@@ -91,13 +91,13 @@ function runIcon(
     case "failed":
       return { icon: CircleX, className: "text-destructive" };
     case "interrupted":
-      return { icon: Ban, className: "text-amber-600" };
+      return { icon: Ban, className: "text-warning" };
     case "skipped":
       return { icon: CircleDashed, className: "text-muted-foreground" };
     default:
       return run.trigger === "manual"
         ? { icon: Play, className: "text-muted-foreground" }
-        : { icon: CircleCheck, className: "text-emerald-600" };
+        : { icon: CircleCheck, className: "text-success" };
   }
 }
 
@@ -163,11 +163,9 @@ export function RunRow({
           {goal && (
             <span
               className={cn(
-                "rounded-full border px-1.5 py-px text-[11px]",
-                goal.kind === "met" &&
-                  "border-emerald-500/40 text-emerald-700 dark:text-emerald-400",
-                goal.kind === "unmet" &&
-                  "border-amber-500/40 text-amber-700 dark:text-amber-400",
+                "rounded-full border px-1.5 py-px text-xs",
+                goal.kind === "met" && "border-success/40 text-success",
+                goal.kind === "unmet" && "border-warning/40 text-warning",
                 goal.kind === "unchecked" && "text-muted-foreground",
               )}
               data-testid="scheduled-run-goal"
@@ -179,7 +177,7 @@ export function RunRow({
             <Tooltip content={st.goal.assumptionTooltip}>
               <span
                 tabIndex={0}
-                className="text-muted-foreground rounded-full border px-1.5 py-px text-[11px]"
+                className="text-muted-foreground rounded-full border px-1.5 py-px text-xs"
                 data-testid="scheduled-run-assumption"
               >
                 {st.goal.assumptionBadge}
@@ -212,7 +210,7 @@ export function RunRow({
         )}
         {requestedScheduleStop(run) && (
           <p
-            className="text-xs text-sky-700 dark:text-sky-400"
+            className="text-info text-xs"
             data-testid="scheduled-run-stop-requested"
           >
             {st.goal.stopRequested}

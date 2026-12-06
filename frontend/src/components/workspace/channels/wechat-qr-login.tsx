@@ -272,7 +272,7 @@ export function WechatQRLogin({
         <p className="flex items-center justify-center gap-2 text-sm font-medium">
           {session && !ended ? (
             <span
-              className="size-1.5 rounded-full bg-emerald-500"
+              className="bg-success size-1.5 rounded-full"
               aria-hidden="true"
             />
           ) : null}

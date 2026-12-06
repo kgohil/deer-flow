@@ -60,9 +60,9 @@ import { cn } from "@/lib/utils";
 
 const BADGE_TONE: Record<string, string> = {
   neutral: "bg-muted text-muted-foreground",
-  ok: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  info: "bg-sky-500/10 text-sky-700 dark:text-sky-400",
-  warn: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+  ok: "bg-success/10 text-success",
+  info: "bg-info/10 text-info",
+  warn: "bg-warning/15 text-warning",
   danger: "bg-destructive/10 text-destructive",
 };
 
@@ -312,7 +312,7 @@ export function ScheduledTaskCard({
           <p data-testid="scheduled-task-card-stops">
             {stops.primary}
             {stops.reached && (
-              <span className="ml-1.5 font-medium text-sky-700 dark:text-sky-400">
+              <span className="text-info ml-1.5 font-medium">
                 ✓ {stops.reached}
               </span>
             )}
@@ -345,7 +345,7 @@ export function ScheduledTaskCard({
 
         {!feature.isLoading && !feature.running && (
           <p
-            className="border-t bg-amber-500/10 px-4 py-2 text-xs text-amber-800 dark:text-amber-300"
+            className="bg-warning/10 text-warning border-t px-4 py-2 text-xs"
             data-testid="scheduled-task-card-scheduler-off"
           >
             {st.card.schedulerOff}
@@ -359,7 +359,7 @@ export function ScheduledTaskCard({
         {limitMessage && (
           <p
             role="alert"
-            className="border-t bg-amber-500/10 px-4 py-2 text-xs text-amber-800 dark:text-amber-300"
+            className="bg-warning/10 text-warning border-t px-4 py-2 text-xs"
           >
             {limitMessage}{" "}
             <Link

@@ -76,7 +76,7 @@ export function ExtensionDetail({
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
                     enabled
-                      ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                      ? "bg-success/10 text-success"
                       : failed
                         ? "bg-destructive/10 text-destructive"
                         : "bg-muted text-muted-foreground"

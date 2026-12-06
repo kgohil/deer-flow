@@ -286,7 +286,7 @@ export function MentionPicker({
   return (
     <div
       ref={rootRef}
-      className="bg-popover text-popover-foreground border-border rounded-xl border p-2 shadow-lg"
+      className="bg-popover text-popover-foreground border-border shadow-floating rounded-xl border p-2"
       data-testid="mention-picker"
     >
       <div className="flex items-center gap-2 px-2 pb-2">

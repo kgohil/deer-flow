@@ -239,7 +239,7 @@ export function ThreadSidebarItem({
           {branchEntry && branchEntry.depth > 0 && (
             <span
               aria-hidden="true"
-              className="text-muted-foreground/70 shrink-0 font-mono text-[10px] leading-none"
+              className="text-muted-foreground/70 text-2xs shrink-0 font-mono leading-none"
               data-testid="thread-branch-stem"
               style={{
                 marginLeft: `${Math.min(branchEntry.depth - 1, 1) * 8}px`,
@@ -260,7 +260,7 @@ export function ThreadSidebarItem({
             <span className="ml-auto inline-flex shrink-0 items-center gap-1.5">
               {channelSource && (
                 <span
-                  className="bg-muted text-muted-foreground inline-flex h-5 max-w-14 shrink-0 items-center rounded-md px-1.5 text-[10px] font-medium"
+                  className="bg-muted text-muted-foreground text-2xs inline-flex h-5 max-w-14 shrink-0 items-center rounded-md px-1.5 font-medium"
                   title={t.threads.origin.fromProvider(channelSource.label)}
                 >
                   <span className="truncate">{channelSource.label}</span>

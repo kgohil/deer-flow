@@ -50,7 +50,7 @@ export function PluginRow({
             )}
           </h3>
           {label && (
-            <span className="text-muted-foreground bg-muted/60 rounded px-1.5 py-0.5 text-[10px] leading-4">
+            <span className="text-muted-foreground bg-muted/60 text-2xs rounded px-1.5 py-0.5 leading-4">
               {label}
             </span>
           )}

@@ -166,7 +166,7 @@ export function WorkspaceSidebarFrame({
             data-side={side}
             className={cn(
               "group bg-sidebar text-sidebar-foreground fixed inset-y-0 z-10 flex h-svh w-(--sidebar-width-icon) flex-col",
-              side === "left" ? "left-0 border-r" : "right-0 border-l",
+              side === "left" ? "left-0" : "right-0",
               className,
             )}
           >

@@ -545,13 +545,9 @@ describe("GoalStatus visuals", () => {
     [
       "stopped",
       stoodDown("max_continuations_reached", { continuation_count: 8 }),
-      "text-amber-700",
+      "text-warning",
     ],
-    [
-      "stopped (unknown code)",
-      stoodDown("blocked:new_reason"),
-      "text-amber-700",
-    ],
+    ["stopped (unknown code)", stoodDown("blocked:new_reason"), "text-warning"],
     ["waiting for you", stoodDown("blocked:needs_user_input"), "text-primary"],
     ["waiting", stoodDown("blocked:external_wait"), "text-muted-foreground"],
     ["unchecked", stoodDown("evaluator_failed"), "text-muted-foreground"],
@@ -560,7 +556,7 @@ describe("GoalStatus visuals", () => {
     const classes = chipClass().split(" ");
     expect(classes).toContain(tone);
     for (const other of [
-      "text-amber-700",
+      "text-warning",
       "text-primary",
       "text-muted-foreground",
     ]) {
@@ -615,7 +611,7 @@ describe("GoalStatus visuals", () => {
     expect(leading().getAttribute("aria-hidden")).toBe("true");
     expect(leading().querySelector(".lucide-target")).toBeNull();
     expect(leading().querySelector(".lucide-circle-check")).not.toBeNull();
-    expect(leading().className).toContain("text-emerald-600");
+    expect(leading().className).toContain("text-success");
     // The color change follows the reduced-motion setting.
     expect(leading().className.split(" ")).toContain(
       "motion-safe:transition-colors",

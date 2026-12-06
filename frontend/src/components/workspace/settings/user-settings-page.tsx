@@ -78,7 +78,7 @@ export function UserSettingsPage() {
             // One region, one verdict: a failed list load outranks a stale
             // toggle error; react-query clears `users.error` on a successful
             // refetch, so the banners cannot stack.
-            <div role="alert" className="text-sm text-red-500">
+            <div role="alert" className="text-destructive text-sm">
               <p>{users.error ? text.failed : error}</p>
             </div>
           )}

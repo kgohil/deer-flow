@@ -349,6 +349,44 @@ test.describe("Sidebar navigation", () => {
     await expect(sidebar.locator("a[href='/workspace/agents']")).toBeVisible();
   });
 
+  test("desktop frame: nav on the page, main panel floats as a card", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    mockLangGraphAPI(page);
+    await page.goto("/workspace/chats/new");
+    const panel = page.locator("[data-slot='sidebar-inset']");
+    await expect(panel).toBeVisible({ timeout: 15_000 });
+
+    const frame = await page.evaluate(() => {
+      const css = (el: Element | null) => (el ? getComputedStyle(el) : null);
+      const inset = css(document.querySelector("[data-slot='sidebar-inset']"));
+      const nav = css(document.querySelector("[data-slot='sidebar-inner']"));
+      const probe = (token: string) => {
+        const el = document.createElement("div");
+        el.style.backgroundColor = `var(${token})`;
+        document.body.append(el);
+        const color = getComputedStyle(el).backgroundColor;
+        el.remove();
+        return color;
+      };
+      return {
+        insetBg: inset?.backgroundColor,
+        insetRadius: parseFloat(inset?.borderTopLeftRadius ?? "0"),
+        insetBorder: inset?.borderTopWidth,
+        insetMarginTop: inset?.marginTop,
+        navBg: nav?.backgroundColor,
+        card: probe("--card"),
+        background: probe("--background"),
+      };
+    });
+    expect(frame.insetBg).toBe(frame.card);
+    expect(frame.navBg).toBe(frame.background);
+    expect(frame.insetRadius).toBeGreaterThan(16);
+    expect(frame.insetBorder).toBe("1px");
+    expect(frame.insetMarginTop).toBe("8px");
+  });
+
   test("Agents link navigates to agents page", async ({ page }) => {
     mockLangGraphAPI(page);
 

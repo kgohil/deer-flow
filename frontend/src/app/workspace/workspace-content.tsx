@@ -36,9 +36,13 @@ export async function WorkspaceContent({
     <QueryClientProvider>
       <UserPreferencesBoundary>
         <ExtensionPageBootstrap />
-        <SidebarProvider className="h-screen" defaultOpen={initialSidebarOpen}>
+        <SidebarProvider
+          className="h-screen"
+          style={{ "--sidebar-width": "17.5rem" } as React.CSSProperties}
+          defaultOpen={initialSidebarOpen}
+        >
           <WorkspaceSidebar />
-          <SidebarInset className="min-w-0">
+          <SidebarInset className="bg-card min-w-0 md:my-2 md:mr-2 md:overflow-hidden md:rounded-2xl md:border">
             <GatewayOfflineBanner gatewayUnavailable={gatewayUnavailable} />
             <ModelLoadErrorBanner gatewayUnavailable={gatewayUnavailable} />
             {children}

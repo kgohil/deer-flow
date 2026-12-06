@@ -104,16 +104,16 @@ function InstalledExtensionCard({
           </h3>
           <span
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] leading-4 font-medium",
+              "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs leading-4 font-medium",
               enabled
-                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                ? "bg-success/10 text-success"
                 : failed
                   ? "bg-destructive/10 text-destructive"
                   : "bg-muted text-muted-foreground",
             )}
           >
             {enabled ? (
-              <span className="size-1.5 rounded-full bg-emerald-500" />
+              <span className="bg-success size-1.5 rounded-full" />
             ) : failed ? (
               <CircleAlertIcon className="size-3" />
             ) : null}
@@ -397,7 +397,7 @@ export function ExtensionGallery({ query = "" }: { query?: string }) {
             <TabsTrigger value="installed" className="gap-1.5">
               <span>{dir.installed}</span>
               {discoveryReady && totalInstalled > 0 && (
-                <span className="text-muted-foreground text-[11px] tabular-nums">
+                <span className="text-muted-foreground text-xs tabular-nums">
                   {totalInstalled}
                 </span>
               )}
