@@ -149,6 +149,20 @@ def test_health_still_works_when_docs_disabled():
         assert resp.json()["status"] == "healthy"
 
 
+@pytest.mark.parametrize(("release", "expected"), [("vexton-v0.1.0", "vexton-v0.1.0"), (None, "dev"), ("", "dev")])
+def test_health_reports_the_release_the_image_was_built_from(monkeypatch, release, expected):
+    """A deployment that pins a release reads it back from /health."""
+    if release is None:
+        monkeypatch.delenv("DEER_FLOW_RELEASE", raising=False)
+    else:
+        monkeypatch.setenv("DEER_FLOW_RELEASE", release)
+    _reset_gateway_config()
+    from app.gateway.app import create_app
+
+    resp = TestClient(create_app()).get("/health")
+    assert resp.json() == {"status": "healthy", "service": "deer-flow-gateway", "release": expected}
+
+
 # ---------------------------------------------------------------------------
 # Runtime CORS behavior
 # ---------------------------------------------------------------------------

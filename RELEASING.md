@@ -99,6 +99,29 @@ pick up a later version-fix commit.
   helm install deer-flow oci://ghcr.io/<owner>/charts/deer-flow --version 2.1.0
   ```
 
+## Vexton fork releases (`vexton-v*` tags)
+
+The Vexton fork releases on its own tags, because upstream owns the `v*` tags
+and the version sources above. A fork release changes no version field, so an
+upstream merge never conflicts with it.
+
+```bash
+git tag vexton-v0.1.0 <commit-on-main>
+git push origin vexton-v0.1.0
+```
+
+`.github/workflows/vexton-release.yaml` then builds and pushes
+`ghcr.io/<owner>/deer-flow-backend:vexton-v0.1.0` and
+`ghcr.io/<owner>/deer-flow-frontend:vexton-v0.1.0`. Both images carry the tag:
+
+- The Gateway reports it as `release` on `GET /health` (build arg
+  `DEER_FLOW_RELEASE`). A build without the arg reports `dev`.
+- The frontend shows it on the About page (build arg `APP_VERSION`).
+
+The Vexton repository pins one of these tags in `tooling/deerflow-release.json`
+and its CI checks that the tag exists here. A release tag is never moved or
+deleted; a fix gets a new tag.
+
 ## Nightly builds
 
 `.github/workflows/nightly.yaml` runs on a schedule (and `workflow_dispatch`)

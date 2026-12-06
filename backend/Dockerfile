@@ -121,6 +121,12 @@ WORKDIR /app
 # Copy backend with pre-built virtualenv from builder
 COPY --from=builder /app/backend ./backend
 
+# Release stamp reported by the Gateway on /health. Fork release CI passes the
+# git tag (.github/workflows/vexton-release.yaml); other builds leave it empty
+# and the Gateway reports "dev".
+ARG DEER_FLOW_RELEASE=""
+ENV DEER_FLOW_RELEASE=$DEER_FLOW_RELEASE
+
 # Expose Gateway API port.
 EXPOSE 8001
 
