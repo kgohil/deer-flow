@@ -83,22 +83,26 @@ describe("Vexton design tokens in globals.css", () => {
     });
   }
 
-  for (const fill of ["--secondary", "--muted"] as const) {
-    test(`dark ${fill} is a hex fill visible on page and card and readable`, () => {
-      const value = dark[fill] ?? "";
-      expect(value).toMatch(/^#[0-9a-f]{6}$/i);
-      expect(contrast(value, dark["--background"]!)).toBeGreaterThanOrEqual(
-        1.12,
-      );
-      expect(contrast(value, dark["--card"]!)).toBeGreaterThanOrEqual(1.12);
-      expect(
-        contrast(dark["--muted-foreground"]!, value),
-      ).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(dark["--foreground"]!, value)).toBeGreaterThanOrEqual(
-        4.5,
-      );
-    });
-  }
+  test("dark --secondary is a hex fill visible on page and card and readable", () => {
+    const value = dark["--secondary"] ?? "";
+    expect(value).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(contrast(value, dark["--background"]!)).toBeGreaterThanOrEqual(1.12);
+    expect(contrast(value, dark["--card"]!)).toBeGreaterThanOrEqual(1.12);
+    expect(contrast(dark["--foreground"]!, value)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  // Vexton's dark --muted is a recessed well: darker than the card it sits
+  // on, close to the page. It must stay visible against the card surface.
+  test("dark --muted is recessed below the card and readable", () => {
+    const value = dark["--muted"] ?? "";
+    expect(value).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(luminance(value)).toBeLessThan(luminance(dark["--card"]!));
+    expect(contrast(value, dark["--card"]!)).toBeGreaterThanOrEqual(1.12);
+    expect(contrast(dark["--muted-foreground"]!, value)).toBeGreaterThanOrEqual(
+      4.5,
+    );
+    expect(contrast(dark["--foreground"]!, value)).toBeGreaterThanOrEqual(4.5);
+  });
 
   const pairs = [
     ["--foreground", "--background"],
@@ -123,6 +127,135 @@ describe("Vexton design tokens in globals.css", () => {
       });
     }
   }
+
+  // Values from the Vexton design system (vexton-ai tooling/tailwind/theme.css).
+  const prodLight = {
+    "--muted": "#f8fafc",
+    "--destructive-foreground": "#ffffff",
+    "--success": "#047857",
+    "--success-foreground": "#ffffff",
+    "--warning": "#a35209",
+    "--warning-foreground": "#ffffff",
+    "--info": "#0e7490",
+    "--info-foreground": "#ffffff",
+    "--purple": "#7c3aed",
+    "--purple-foreground": "#ffffff",
+    "--highlight": "#e5a158",
+    "--highlight-foreground": "#ffffff",
+    "--switch-track": "#7c8899",
+    "--switch-track-checked": "#1d4ed8",
+    "--switch-thumb": "#ffffff",
+    "--elevation-inset": "inset 0 1px 2px 0 rgba(16, 16, 16, 0.06)",
+    "--layer-sticky": "10",
+    "--layer-nav": "20",
+    "--layer-overlay": "40",
+    "--layer-modal": "50",
+    "--layer-popover": "60",
+    "--layer-tooltip": "70",
+    "--layer-toast": "80",
+  };
+  const prodDark = {
+    "--muted": "#020817",
+    "--destructive-foreground": "#020617",
+    "--success": "#34d399",
+    "--success-foreground": "#020617",
+    "--warning": "#fbbf24",
+    "--warning-foreground": "#020617",
+    "--info": "#22d3ee",
+    "--info-foreground": "#020617",
+    "--purple": "#a78bfa",
+    "--purple-foreground": "#020617",
+    "--highlight": "#e5a158",
+    "--highlight-foreground": "#ffffff",
+    "--switch-track": "#64748b",
+    "--switch-track-checked": "#2563eb",
+    "--switch-thumb": "#f8fafc",
+    "--elevation-inset": "inset 0 1px 2px 0 rgba(0, 0, 0, 0.4)",
+  };
+
+  for (const [mode, tokens, expected] of [
+    ["light", light, prodLight],
+    ["dark", dark, prodDark],
+  ] as const) {
+    test(`${mode} tokens match the Vexton design system`, () => {
+      const actual = Object.fromEntries(
+        Object.keys(expected).map((name) => [name, tokens[name]]),
+      );
+      expect(actual).toEqual(expected);
+    });
+
+    test(`${mode} floating and toolbar elevations are defined`, () => {
+      expect(tokens["--elevation-floating"]).toContain("0px 9px 25px");
+      expect(tokens["--elevation-toolbar"]).toContain("0px 16px 24px 0px");
+    });
+  }
+
+  test("light selected elevation rings in the Vexton blue", () => {
+    expect(light["--elevation-selected"]).toBe("0 0 0 1px var(--brand)");
+  });
+
+  test("dark mode keeps the regular text weight", () => {
+    expect(/\.dark\s*\{[^}]*font-weight/.test(css)).toBe(false);
+  });
+
+  const inlineTheme = parseTokens(
+    /@theme inline\s*\{([\s\S]*?)\n\}/.exec(css)?.[1] ?? "",
+  );
+
+  test("radius scale is proportional to --radius, as in Vexton", () => {
+    expect(inlineTheme).toMatchObject({
+      "--radius-sm": "calc(var(--radius) * 0.6)",
+      "--radius-md": "calc(var(--radius) * 0.8)",
+      "--radius-lg": "var(--radius)",
+      "--radius-xl": "calc(var(--radius) * 1.4)",
+      "--radius-2xl": "calc(var(--radius) * 1.8)",
+      "--radius-3xl": "calc(var(--radius) * 2.2)",
+      "--radius-4xl": "calc(var(--radius) * 2.6)",
+    });
+  });
+
+  test("Tailwind exposes the Vexton status, elevation, motion and type tokens", () => {
+    for (const name of [
+      "destructive-foreground",
+      "success",
+      "success-foreground",
+      "warning",
+      "warning-foreground",
+      "info",
+      "info-foreground",
+      "purple",
+      "purple-foreground",
+      "highlight",
+      "highlight-foreground",
+      "switch-track",
+      "switch-track-checked",
+      "switch-thumb",
+    ]) {
+      expect(inlineTheme[`--color-${name}`]).toBe(`var(--${name})`);
+    }
+    expect(inlineTheme).toMatchObject({
+      "--shadow-inset-surface": "var(--elevation-inset)",
+      "--shadow-selected": "var(--elevation-selected)",
+      "--shadow-floating": "var(--elevation-floating)",
+      "--shadow-toolbar": "var(--elevation-toolbar)",
+      "--duration-instant": "100ms",
+      "--duration-fast": "200ms",
+      "--duration-normal": "300ms",
+      "--duration-moderate": "500ms",
+      "--duration-slow": "800ms",
+      "--duration-dramatic": "1200ms",
+      "--ease-default": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--ease-gentle": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "--text-2xs": "0.625rem",
+      "--text-2xs--line-height": "0.875rem",
+    });
+  });
+
+  test("the Vexton type utilities exist", () => {
+    for (const name of ["display", "body", "micro", "eyebrow"]) {
+      expect(css).toContain(`@utility type-${name} {`);
+    }
+  });
 
   test("--font-sans leads with Figtree and keeps the system stack", () => {
     const theme = /@theme\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";

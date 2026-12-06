@@ -191,13 +191,43 @@
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  /* Vexton design system (vexton-ai tooling/tailwind/theme.css): radius,
+   * status colors, elevation, motion and the 2xs text step. */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-purple: var(--purple);
+  --color-purple-foreground: var(--purple-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-switch-track: var(--switch-track);
+  --color-switch-track-checked: var(--switch-track-checked);
+  --color-switch-thumb: var(--switch-thumb);
+  --shadow-inset-surface: var(--elevation-inset);
+  --shadow-selected: var(--elevation-selected);
+  --shadow-floating: var(--elevation-floating);
+  --shadow-toolbar: var(--elevation-toolbar);
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-moderate: 500ms;
+  --duration-slow: 800ms;
+  --duration-dramatic: 1200ms;
+  --ease-default: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-gentle: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 0.875rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -280,11 +310,41 @@
   --brand: #1d4ed8;
   --secondary: #eaeaf3;
   --secondary-foreground: var(--foreground);
-  --muted: #eeeef6;
+  --muted: #f8fafc;
   --muted-foreground: #475569;
   --accent: #ddddea;
   --accent-foreground: #292b35;
   --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --success: #047857;
+  --success-foreground: #ffffff;
+  --warning: #a35209;
+  --warning-foreground: #ffffff;
+  --info: #0e7490;
+  --info-foreground: #ffffff;
+  --purple: #7c3aed;
+  --purple-foreground: #ffffff;
+  --highlight: #e5a158;
+  --highlight-foreground: #ffffff;
+  --switch-track: #7c8899;
+  --switch-track-checked: #1d4ed8;
+  --switch-thumb: #ffffff;
+  --elevation-inset: inset 0 1px 2px 0 rgba(16, 16, 16, 0.06);
+  /* Vexton rings selection in its blue, which lives in --brand here. */
+  --elevation-selected: 0 0 0 1px var(--brand);
+  --elevation-floating:
+    rgba(16, 16, 16, 0.06) 0px 0px 0px 1px, rgba(16, 16, 16, 0.11) 0px 3px 7px,
+    rgba(16, 16, 16, 0.21) 0px 9px 25px;
+  --elevation-toolbar:
+    rgba(0, 0, 0, 0.08) 0px 16px 24px 0px, rgba(0, 0, 0, 0.1) 0px 2px 6px 0px,
+    rgba(0, 0, 0, 0.1) 0px 0px 1px 0px;
+  --layer-sticky: 10;
+  --layer-nav: 20;
+  --layer-overlay: 40;
+  --layer-modal: 50;
+  --layer-popover: 60;
+  --layer-tooltip: 70;
+  --layer-toast: 80;
   --border: #e3ebf6;
   --input: #8491a3;
   --ring: #3b82f6;
@@ -342,11 +402,32 @@ html.dark .shiki span {
   --brand: #60a5fa;
   --secondary: #1e293b;
   --secondary-foreground: var(--foreground);
-  --muted: #1a2436;
+  --muted: #020817;
   --muted-foreground: #94a3b8;
   --accent: #1e293b;
   --accent-foreground: #f8fafc;
   --destructive: #f87171;
+  --destructive-foreground: #020617;
+  --success: #34d399;
+  --success-foreground: #020617;
+  --warning: #fbbf24;
+  --warning-foreground: #020617;
+  --info: #22d3ee;
+  --info-foreground: #020617;
+  --purple: #a78bfa;
+  --purple-foreground: #020617;
+  --highlight: #e5a158;
+  --highlight-foreground: #ffffff;
+  --switch-track: #64748b;
+  --switch-track-checked: #2563eb;
+  --switch-thumb: #f8fafc;
+  --elevation-inset: inset 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --elevation-floating:
+    rgba(255, 255, 255, 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px 3px 7px,
+    rgba(0, 0, 0, 0.6) 0px 9px 25px;
+  --elevation-toolbar:
+    rgba(255, 255, 255, 0.08) 0px 0px 0px 1px,
+    rgba(0, 0, 0, 0.55) 0px 16px 24px 0px, rgba(0, 0, 0, 0.4) 0px 2px 6px 0px;
   --border: #2b303d;
   --input: #64748b;
   --ring: #3b82f6;
@@ -363,7 +444,6 @@ html.dark .shiki span {
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
-  font-weight: 300;
 
   /* Landing & shared editorial shell tokens (warm obsidian & Luminous Sage Pine) */
   --df-bg: #111110;
@@ -615,4 +695,33 @@ html.dark .shiki span {
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* Vexton type scale (vexton-ai tooling/tailwind/theme.css). */
+@utility type-display {
+  font-size: clamp(1.9rem, 4.6vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+@utility type-body {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.62;
+}
+
+@utility type-micro {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+@utility type-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
