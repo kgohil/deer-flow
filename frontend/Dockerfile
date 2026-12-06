@@ -5,9 +5,12 @@
 
 ARG PNPM_STORE_PATH=/root/.local/share/pnpm/store
 ARG NPM_REGISTRY
+# Base image of the install and build stages. The Fly.io preview image builds
+# on Debian (deploy/fly/docker-bake.hcl); every other build keeps Alpine.
+ARG NODE_IMAGE=node:22-alpine
 
 # ── Base: shared setup ────────────────────────────────────────────────────────
-FROM node:22-alpine AS base
+FROM ${NODE_IMAGE} AS base
 ARG PNPM_STORE_PATH
 ARG NPM_REGISTRY
 # Configure corepack registry before installing pnpm so the download itself

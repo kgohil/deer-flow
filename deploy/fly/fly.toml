@@ -1,0 +1,28 @@
+# One Fly.io app per pull request (.github/workflows/fly-preview.yaml).
+# The app name and region come from the workflow: fly deploy --app, --primary-region.
+
+[http_service]
+  internal_port = 2026
+  force_https = true
+  # A preview nobody is looking at costs only its disk.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "120s"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"
+
+# Accounts, threads and the SQLite database. A Machine's root disk is reset on
+# every stop, so without the volume each wake-up would be a fresh instance.
+[mounts]
+  source = "deerflow_home"
+  destination = "/app/backend/.deer-flow"
+  initial_size = "1gb"
